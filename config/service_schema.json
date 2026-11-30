@@ -1,0 +1,2043 @@
+{
+  "layers": [
+    {
+      "id": 0,
+      "name": "station_locations",
+      "type": "Feature Layer",
+      "objectIdField": "OBJECTID",
+      "fields": [
+        {
+          "name": "OBJECTID",
+          "type": "esriFieldTypeOID",
+          "alias": "OBJECTID"
+        },
+        {
+          "name": "discharge_age_days",
+          "type": "esriFieldTypeDouble",
+          "alias": "discharge_age_days"
+        },
+        {
+          "name": "discharge_approval",
+          "type": "esriFieldTypeString",
+          "alias": "discharge_approval",
+          "length": 1024
+        },
+        {
+          "name": "display_cohort_id",
+          "type": "esriFieldTypeString",
+          "alias": "display_cohort_id",
+          "length": 1024
+        },
+        {
+          "name": "feature_id",
+          "type": "esriFieldTypeString",
+          "alias": "feature_id",
+          "length": 1024
+        },
+        {
+          "name": "forecast_h1",
+          "type": "esriFieldTypeDouble",
+          "alias": "forecast_h1"
+        },
+        {
+          "name": "forecast_h2",
+          "type": "esriFieldTypeDouble",
+          "alias": "forecast_h2"
+        },
+        {
+          "name": "forecast_h3",
+          "type": "esriFieldTypeDouble",
+          "alias": "forecast_h3"
+        },
+        {
+          "name": "forecast_h4",
+          "type": "esriFieldTypeDouble",
+          "alias": "forecast_h4"
+        },
+        {
+          "name": "forecast_h5",
+          "type": "esriFieldTypeDouble",
+          "alias": "forecast_h5"
+        },
+        {
+          "name": "forecast_h6",
+          "type": "esriFieldTypeDouble",
+          "alias": "forecast_h6"
+        },
+        {
+          "name": "forecast_h7",
+          "type": "esriFieldTypeDouble",
+          "alias": "forecast_h7"
+        },
+        {
+          "name": "forecast_reference_date",
+          "type": "esriFieldTypeString",
+          "alias": "forecast_reference_date",
+          "length": 1024
+        },
+        {
+          "name": "geometry_source",
+          "type": "esriFieldTypeString",
+          "alias": "geometry_source",
+          "length": 1024
+        },
+        {
+          "name": "input_status",
+          "type": "esriFieldTypeString",
+          "alias": "input_status",
+          "length": 1024
+        },
+        {
+          "name": "issuance_id",
+          "type": "esriFieldTypeString",
+          "alias": "issuance_id",
+          "length": 1024
+        },
+        {
+          "name": "issue_date",
+          "type": "esriFieldTypeString",
+          "alias": "issue_date",
+          "length": 1024
+        },
+        {
+          "name": "issued_at",
+          "type": "esriFieldTypeString",
+          "alias": "issued_at",
+          "length": 1024
+        },
+        {
+          "name": "kind",
+          "type": "esriFieldTypeString",
+          "alias": "kind",
+          "length": 1024
+        },
+        {
+          "name": "latest_discharge_date",
+          "type": "esriFieldTypeString",
+          "alias": "latest_discharge_date",
+          "length": 1024
+        },
+        {
+          "name": "method",
+          "type": "esriFieldTypeString",
+          "alias": "method",
+          "length": 1024
+        },
+        {
+          "name": "method_id",
+          "type": "esriFieldTypeString",
+          "alias": "method_id",
+          "length": 1024
+        },
+        {
+          "name": "model_reference_date",
+          "type": "esriFieldTypeString",
+          "alias": "model_reference_date",
+          "length": 1024
+        },
+        {
+          "name": "model_sha256",
+          "type": "esriFieldTypeString",
+          "alias": "model_sha256",
+          "length": 1024
+        },
+        {
+          "name": "name",
+          "type": "esriFieldTypeString",
+          "alias": "name",
+          "length": 1024
+        },
+        {
+          "name": "nitrate_approval",
+          "type": "esriFieldTypeString",
+          "alias": "nitrate_approval",
+          "length": 1024
+        },
+        {
+          "name": "observation_age_days",
+          "type": "esriFieldTypeDouble",
+          "alias": "observation_age_days"
+        },
+        {
+          "name": "provisional",
+          "type": "esriFieldTypeDouble",
+          "alias": "provisional"
+        },
+        {
+          "name": "reason",
+          "type": "esriFieldTypeString",
+          "alias": "reason",
+          "length": 1024
+        },
+        {
+          "name": "reference",
+          "type": "esriFieldTypeDouble",
+          "alias": "reference"
+        },
+        {
+          "name": "site_id",
+          "type": "esriFieldTypeString",
+          "alias": "site_id",
+          "length": 1024
+        },
+        {
+          "name": "supporting_stations",
+          "type": "esriFieldTypeString",
+          "alias": "supporting_stations",
+          "length": 1024
+        },
+        {
+          "name": "target_h1",
+          "type": "esriFieldTypeString",
+          "alias": "target_h1",
+          "length": 1024
+        },
+        {
+          "name": "target_h2",
+          "type": "esriFieldTypeString",
+          "alias": "target_h2",
+          "length": 1024
+        },
+        {
+          "name": "target_h3",
+          "type": "esriFieldTypeString",
+          "alias": "target_h3",
+          "length": 1024
+        },
+        {
+          "name": "target_h4",
+          "type": "esriFieldTypeString",
+          "alias": "target_h4",
+          "length": 1024
+        },
+        {
+          "name": "target_h5",
+          "type": "esriFieldTypeString",
+          "alias": "target_h5",
+          "length": 1024
+        },
+        {
+          "name": "target_h6",
+          "type": "esriFieldTypeString",
+          "alias": "target_h6",
+          "length": 1024
+        },
+        {
+          "name": "target_h7",
+          "type": "esriFieldTypeString",
+          "alias": "target_h7",
+          "length": 1024
+        },
+        {
+          "name": "training_target_end",
+          "type": "esriFieldTypeString",
+          "alias": "training_target_end",
+          "length": 1024
+        },
+        {
+          "name": "units",
+          "type": "esriFieldTypeString",
+          "alias": "units",
+          "length": 1024
+        },
+        {
+          "name": "validation_status",
+          "type": "esriFieldTypeString",
+          "alias": "validation_status",
+          "length": 1024
+        },
+        {
+          "name": "value_location",
+          "type": "esriFieldTypeString",
+          "alias": "value_location",
+          "length": 1024
+        }
+      ],
+      "capabilities": "Query",
+      "hasAttachments": false,
+      "geometryType": "esriGeometryPoint",
+      "spatialReference": {
+        "wkid": 4326
+      },
+      "drawingInfo": {
+        "renderer": {
+          "type": "simple",
+          "symbol": {
+            "type": "esriSMS",
+            "style": "esriSMSCircle",
+            "size": 10,
+            "color": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 1,
+      "name": "river_locations",
+      "type": "Feature Layer",
+      "objectIdField": "OBJECTID",
+      "fields": [
+        {
+          "name": "OBJECTID",
+          "type": "esriFieldTypeOID",
+          "alias": "OBJECTID"
+        },
+        {
+          "name": "chain_end_m",
+          "type": "esriFieldTypeDouble",
+          "alias": "chain_end_m"
+        },
+        {
+          "name": "chain_start_m",
+          "type": "esriFieldTypeDouble",
+          "alias": "chain_start_m"
+        },
+        {
+          "name": "display_cohort_id",
+          "type": "esriFieldTypeString",
+          "alias": "display_cohort_id",
+          "length": 1024
+        },
+        {
+          "name": "feature_id",
+          "type": "esriFieldTypeString",
+          "alias": "feature_id",
+          "length": 1024
+        },
+        {
+          "name": "forecast_h1",
+          "type": "esriFieldTypeDouble",
+          "alias": "forecast_h1"
+        },
+        {
+          "name": "forecast_h2",
+          "type": "esriFieldTypeDouble",
+          "alias": "forecast_h2"
+        },
+        {
+          "name": "forecast_h3",
+          "type": "esriFieldTypeDouble",
+          "alias": "forecast_h3"
+        },
+        {
+          "name": "forecast_h4",
+          "type": "esriFieldTypeDouble",
+          "alias": "forecast_h4"
+        },
+        {
+          "name": "forecast_h5",
+          "type": "esriFieldTypeDouble",
+          "alias": "forecast_h5"
+        },
+        {
+          "name": "forecast_h6",
+          "type": "esriFieldTypeDouble",
+          "alias": "forecast_h6"
+        },
+        {
+          "name": "forecast_h7",
+          "type": "esriFieldTypeDouble",
+          "alias": "forecast_h7"
+        },
+        {
+          "name": "forecast_reference_date",
+          "type": "esriFieldTypeString",
+          "alias": "forecast_reference_date",
+          "length": 1024
+        },
+        {
+          "name": "geometry_source",
+          "type": "esriFieldTypeString",
+          "alias": "geometry_source",
+          "length": 1024
+        },
+        {
+          "name": "issuance_id",
+          "type": "esriFieldTypeString",
+          "alias": "issuance_id",
+          "length": 1024
+        },
+        {
+          "name": "issue_date",
+          "type": "esriFieldTypeString",
+          "alias": "issue_date",
+          "length": 1024
+        },
+        {
+          "name": "issued_at",
+          "type": "esriFieldTypeString",
+          "alias": "issued_at",
+          "length": 1024
+        },
+        {
+          "name": "kind",
+          "type": "esriFieldTypeString",
+          "alias": "kind",
+          "length": 1024
+        },
+        {
+          "name": "method",
+          "type": "esriFieldTypeString",
+          "alias": "method",
+          "length": 1024
+        },
+        {
+          "name": "method_id",
+          "type": "esriFieldTypeString",
+          "alias": "method_id",
+          "length": 1024
+        },
+        {
+          "name": "name",
+          "type": "esriFieldTypeString",
+          "alias": "name",
+          "length": 1024
+        },
+        {
+          "name": "reach_id",
+          "type": "esriFieldTypeString",
+          "alias": "reach_id",
+          "length": 1024
+        },
+        {
+          "name": "reason",
+          "type": "esriFieldTypeString",
+          "alias": "reason",
+          "length": 1024
+        },
+        {
+          "name": "supporting_stations",
+          "type": "esriFieldTypeString",
+          "alias": "supporting_stations",
+          "length": 1024
+        },
+        {
+          "name": "target_h1",
+          "type": "esriFieldTypeString",
+          "alias": "target_h1",
+          "length": 1024
+        },
+        {
+          "name": "target_h2",
+          "type": "esriFieldTypeString",
+          "alias": "target_h2",
+          "length": 1024
+        },
+        {
+          "name": "target_h3",
+          "type": "esriFieldTypeString",
+          "alias": "target_h3",
+          "length": 1024
+        },
+        {
+          "name": "target_h4",
+          "type": "esriFieldTypeString",
+          "alias": "target_h4",
+          "length": 1024
+        },
+        {
+          "name": "target_h5",
+          "type": "esriFieldTypeString",
+          "alias": "target_h5",
+          "length": 1024
+        },
+        {
+          "name": "target_h6",
+          "type": "esriFieldTypeString",
+          "alias": "target_h6",
+          "length": 1024
+        },
+        {
+          "name": "target_h7",
+          "type": "esriFieldTypeString",
+          "alias": "target_h7",
+          "length": 1024
+        },
+        {
+          "name": "units",
+          "type": "esriFieldTypeString",
+          "alias": "units",
+          "length": 1024
+        },
+        {
+          "name": "validation_status",
+          "type": "esriFieldTypeString",
+          "alias": "validation_status",
+          "length": 1024
+        },
+        {
+          "name": "value_location",
+          "type": "esriFieldTypeString",
+          "alias": "value_location",
+          "length": 1024
+        },
+        {
+          "name": "weight_Jefferson",
+          "type": "esriFieldTypeDouble",
+          "alias": "weight_Jefferson"
+        }
+      ],
+      "capabilities": "Query",
+      "hasAttachments": false,
+      "geometryType": "esriGeometryPolyline",
+      "spatialReference": {
+        "wkid": 4326
+      },
+      "drawingInfo": {
+        "renderer": {
+          "type": "simple",
+          "symbol": {
+            "type": "esriSLS",
+            "style": "esriSLSSolid",
+            "width": 1,
+            "color": [
+              165,
+              185,
+              190,
+              180
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "station_forecasts",
+      "type": "Feature Layer",
+      "objectIdField": "OBJECTID",
+      "fields": [
+        {
+          "name": "OBJECTID",
+          "type": "esriFieldTypeOID",
+          "alias": "OBJECTID"
+        },
+        {
+          "name": "concentration",
+          "type": "esriFieldTypeDouble",
+          "alias": "concentration"
+        },
+        {
+          "name": "discharge_age_days",
+          "type": "esriFieldTypeDouble",
+          "alias": "discharge_age_days"
+        },
+        {
+          "name": "discharge_approval",
+          "type": "esriFieldTypeString",
+          "alias": "discharge_approval",
+          "length": 1024
+        },
+        {
+          "name": "display_cohort_id",
+          "type": "esriFieldTypeString",
+          "alias": "display_cohort_id",
+          "length": 1024
+        },
+        {
+          "name": "feature_id",
+          "type": "esriFieldTypeString",
+          "alias": "feature_id",
+          "length": 1024
+        },
+        {
+          "name": "forecast_h1",
+          "type": "esriFieldTypeDouble",
+          "alias": "forecast_h1"
+        },
+        {
+          "name": "forecast_h2",
+          "type": "esriFieldTypeDouble",
+          "alias": "forecast_h2"
+        },
+        {
+          "name": "forecast_h3",
+          "type": "esriFieldTypeDouble",
+          "alias": "forecast_h3"
+        },
+        {
+          "name": "forecast_h4",
+          "type": "esriFieldTypeDouble",
+          "alias": "forecast_h4"
+        },
+        {
+          "name": "forecast_h5",
+          "type": "esriFieldTypeDouble",
+          "alias": "forecast_h5"
+        },
+        {
+          "name": "forecast_h6",
+          "type": "esriFieldTypeDouble",
+          "alias": "forecast_h6"
+        },
+        {
+          "name": "forecast_h7",
+          "type": "esriFieldTypeDouble",
+          "alias": "forecast_h7"
+        },
+        {
+          "name": "forecast_reference_date",
+          "type": "esriFieldTypeString",
+          "alias": "forecast_reference_date",
+          "length": 1024
+        },
+        {
+          "name": "geometry_source",
+          "type": "esriFieldTypeString",
+          "alias": "geometry_source",
+          "length": 1024
+        },
+        {
+          "name": "horizon_days",
+          "type": "esriFieldTypeDouble",
+          "alias": "horizon_days"
+        },
+        {
+          "name": "input_status",
+          "type": "esriFieldTypeString",
+          "alias": "input_status",
+          "length": 1024
+        },
+        {
+          "name": "issuance_id",
+          "type": "esriFieldTypeString",
+          "alias": "issuance_id",
+          "length": 1024
+        },
+        {
+          "name": "issue_date",
+          "type": "esriFieldTypeString",
+          "alias": "issue_date",
+          "length": 1024
+        },
+        {
+          "name": "issued_at",
+          "type": "esriFieldTypeString",
+          "alias": "issued_at",
+          "length": 1024
+        },
+        {
+          "name": "kind",
+          "type": "esriFieldTypeString",
+          "alias": "kind",
+          "length": 1024
+        },
+        {
+          "name": "latest_discharge_date",
+          "type": "esriFieldTypeString",
+          "alias": "latest_discharge_date",
+          "length": 1024
+        },
+        {
+          "name": "method",
+          "type": "esriFieldTypeString",
+          "alias": "method",
+          "length": 1024
+        },
+        {
+          "name": "method_id",
+          "type": "esriFieldTypeString",
+          "alias": "method_id",
+          "length": 1024
+        },
+        {
+          "name": "model_reference_date",
+          "type": "esriFieldTypeString",
+          "alias": "model_reference_date",
+          "length": 1024
+        },
+        {
+          "name": "model_sha256",
+          "type": "esriFieldTypeString",
+          "alias": "model_sha256",
+          "length": 1024
+        },
+        {
+          "name": "name",
+          "type": "esriFieldTypeString",
+          "alias": "name",
+          "length": 1024
+        },
+        {
+          "name": "nitrate_approval",
+          "type": "esriFieldTypeString",
+          "alias": "nitrate_approval",
+          "length": 1024
+        },
+        {
+          "name": "observation_age_days",
+          "type": "esriFieldTypeDouble",
+          "alias": "observation_age_days"
+        },
+        {
+          "name": "provisional",
+          "type": "esriFieldTypeDouble",
+          "alias": "provisional"
+        },
+        {
+          "name": "reason",
+          "type": "esriFieldTypeString",
+          "alias": "reason",
+          "length": 1024
+        },
+        {
+          "name": "reference",
+          "type": "esriFieldTypeDouble",
+          "alias": "reference"
+        },
+        {
+          "name": "site_id",
+          "type": "esriFieldTypeString",
+          "alias": "site_id",
+          "length": 1024
+        },
+        {
+          "name": "status",
+          "type": "esriFieldTypeString",
+          "alias": "status",
+          "length": 1024
+        },
+        {
+          "name": "supporting_stations",
+          "type": "esriFieldTypeString",
+          "alias": "supporting_stations",
+          "length": 1024
+        },
+        {
+          "name": "target_date",
+          "type": "esriFieldTypeString",
+          "alias": "target_date",
+          "length": 1024
+        },
+        {
+          "name": "target_epoch_ms",
+          "type": "esriFieldTypeDate",
+          "alias": "target_epoch_ms"
+        },
+        {
+          "name": "target_h1",
+          "type": "esriFieldTypeString",
+          "alias": "target_h1",
+          "length": 1024
+        },
+        {
+          "name": "target_h2",
+          "type": "esriFieldTypeString",
+          "alias": "target_h2",
+          "length": 1024
+        },
+        {
+          "name": "target_h3",
+          "type": "esriFieldTypeString",
+          "alias": "target_h3",
+          "length": 1024
+        },
+        {
+          "name": "target_h4",
+          "type": "esriFieldTypeString",
+          "alias": "target_h4",
+          "length": 1024
+        },
+        {
+          "name": "target_h5",
+          "type": "esriFieldTypeString",
+          "alias": "target_h5",
+          "length": 1024
+        },
+        {
+          "name": "target_h6",
+          "type": "esriFieldTypeString",
+          "alias": "target_h6",
+          "length": 1024
+        },
+        {
+          "name": "target_h7",
+          "type": "esriFieldTypeString",
+          "alias": "target_h7",
+          "length": 1024
+        },
+        {
+          "name": "training_target_end",
+          "type": "esriFieldTypeString",
+          "alias": "training_target_end",
+          "length": 1024
+        },
+        {
+          "name": "units",
+          "type": "esriFieldTypeString",
+          "alias": "units",
+          "length": 1024
+        },
+        {
+          "name": "validation_status",
+          "type": "esriFieldTypeString",
+          "alias": "validation_status",
+          "length": 1024
+        },
+        {
+          "name": "value_location",
+          "type": "esriFieldTypeString",
+          "alias": "value_location",
+          "length": 1024
+        }
+      ],
+      "capabilities": "Query",
+      "hasAttachments": false,
+      "geometryType": "esriGeometryPoint",
+      "spatialReference": {
+        "wkid": 4326
+      },
+      "timeInfo": {
+        "startTimeField": "target_epoch_ms",
+        "timeReference": {
+          "timeZone": "UTC",
+          "respectsDaylightSaving": false
+        },
+        "timeInterval": 1,
+        "timeIntervalUnits": "esriTimeUnitsDays"
+      },
+      "drawingInfo": {
+        "renderer": {
+          "type": "simple",
+          "symbol": {
+            "type": "esriSMS",
+            "style": "esriSMSCircle",
+            "size": 9,
+            "outline": {
+              "color": [
+                20,
+                55,
+                65,
+                255
+              ],
+              "width": 1
+            },
+            "color": [
+              155,
+              165,
+              171,
+              255
+            ]
+          },
+          "label": "Nitrate concentration (mg/L as N)",
+          "visualVariables": [
+            {
+              "type": "colorInfo",
+              "field": "concentration",
+              "legendOptions": {
+                "title": "mg/L as N (fixed 0-20; endpoints saturate)"
+              },
+              "stops": [
+                {
+                  "value": 0,
+                  "color": [
+                    225,
+                    243,
+                    248,
+                    255
+                  ],
+                  "label": "0"
+                },
+                {
+                  "value": 10,
+                  "color": [
+                    70,
+                    155,
+                    194,
+                    255
+                  ],
+                  "label": "10"
+                },
+                {
+                  "value": 20,
+                  "color": [
+                    8,
+                    60,
+                    105,
+                    255
+                  ],
+                  "label": "20"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 3,
+      "name": "river_forecasts",
+      "type": "Feature Layer",
+      "objectIdField": "OBJECTID",
+      "fields": [
+        {
+          "name": "OBJECTID",
+          "type": "esriFieldTypeOID",
+          "alias": "OBJECTID"
+        },
+        {
+          "name": "chain_end_m",
+          "type": "esriFieldTypeDouble",
+          "alias": "chain_end_m"
+        },
+        {
+          "name": "chain_start_m",
+          "type": "esriFieldTypeDouble",
+          "alias": "chain_start_m"
+        },
+        {
+          "name": "concentration",
+          "type": "esriFieldTypeDouble",
+          "alias": "concentration"
+        },
+        {
+          "name": "display_cohort_id",
+          "type": "esriFieldTypeString",
+          "alias": "display_cohort_id",
+          "length": 1024
+        },
+        {
+          "name": "feature_id",
+          "type": "esriFieldTypeString",
+          "alias": "feature_id",
+          "length": 1024
+        },
+        {
+          "name": "forecast_h1",
+          "type": "esriFieldTypeDouble",
+          "alias": "forecast_h1"
+        },
+        {
+          "name": "forecast_h2",
+          "type": "esriFieldTypeDouble",
+          "alias": "forecast_h2"
+        },
+        {
+          "name": "forecast_h3",
+          "type": "esriFieldTypeDouble",
+          "alias": "forecast_h3"
+        },
+        {
+          "name": "forecast_h4",
+          "type": "esriFieldTypeDouble",
+          "alias": "forecast_h4"
+        },
+        {
+          "name": "forecast_h5",
+          "type": "esriFieldTypeDouble",
+          "alias": "forecast_h5"
+        },
+        {
+          "name": "forecast_h6",
+          "type": "esriFieldTypeDouble",
+          "alias": "forecast_h6"
+        },
+        {
+          "name": "forecast_h7",
+          "type": "esriFieldTypeDouble",
+          "alias": "forecast_h7"
+        },
+        {
+          "name": "forecast_reference_date",
+          "type": "esriFieldTypeString",
+          "alias": "forecast_reference_date",
+          "length": 1024
+        },
+        {
+          "name": "geometry_source",
+          "type": "esriFieldTypeString",
+          "alias": "geometry_source",
+          "length": 1024
+        },
+        {
+          "name": "horizon_days",
+          "type": "esriFieldTypeDouble",
+          "alias": "horizon_days"
+        },
+        {
+          "name": "issuance_id",
+          "type": "esriFieldTypeString",
+          "alias": "issuance_id",
+          "length": 1024
+        },
+        {
+          "name": "issue_date",
+          "type": "esriFieldTypeString",
+          "alias": "issue_date",
+          "length": 1024
+        },
+        {
+          "name": "issued_at",
+          "type": "esriFieldTypeString",
+          "alias": "issued_at",
+          "length": 1024
+        },
+        {
+          "name": "kind",
+          "type": "esriFieldTypeString",
+          "alias": "kind",
+          "length": 1024
+        },
+        {
+          "name": "method",
+          "type": "esriFieldTypeString",
+          "alias": "method",
+          "length": 1024
+        },
+        {
+          "name": "method_id",
+          "type": "esriFieldTypeString",
+          "alias": "method_id",
+          "length": 1024
+        },
+        {
+          "name": "name",
+          "type": "esriFieldTypeString",
+          "alias": "name",
+          "length": 1024
+        },
+        {
+          "name": "reach_id",
+          "type": "esriFieldTypeString",
+          "alias": "reach_id",
+          "length": 1024
+        },
+        {
+          "name": "reason",
+          "type": "esriFieldTypeString",
+          "alias": "reason",
+          "length": 1024
+        },
+        {
+          "name": "status",
+          "type": "esriFieldTypeString",
+          "alias": "status",
+          "length": 1024
+        },
+        {
+          "name": "supporting_stations",
+          "type": "esriFieldTypeString",
+          "alias": "supporting_stations",
+          "length": 1024
+        },
+        {
+          "name": "target_date",
+          "type": "esriFieldTypeString",
+          "alias": "target_date",
+          "length": 1024
+        },
+        {
+          "name": "target_epoch_ms",
+          "type": "esriFieldTypeDate",
+          "alias": "target_epoch_ms"
+        },
+        {
+          "name": "target_h1",
+          "type": "esriFieldTypeString",
+          "alias": "target_h1",
+          "length": 1024
+        },
+        {
+          "name": "target_h2",
+          "type": "esriFieldTypeString",
+          "alias": "target_h2",
+          "length": 1024
+        },
+        {
+          "name": "target_h3",
+          "type": "esriFieldTypeString",
+          "alias": "target_h3",
+          "length": 1024
+        },
+        {
+          "name": "target_h4",
+          "type": "esriFieldTypeString",
+          "alias": "target_h4",
+          "length": 1024
+        },
+        {
+          "name": "target_h5",
+          "type": "esriFieldTypeString",
+          "alias": "target_h5",
+          "length": 1024
+        },
+        {
+          "name": "target_h6",
+          "type": "esriFieldTypeString",
+          "alias": "target_h6",
+          "length": 1024
+        },
+        {
+          "name": "target_h7",
+          "type": "esriFieldTypeString",
+          "alias": "target_h7",
+          "length": 1024
+        },
+        {
+          "name": "units",
+          "type": "esriFieldTypeString",
+          "alias": "units",
+          "length": 1024
+        },
+        {
+          "name": "validation_status",
+          "type": "esriFieldTypeString",
+          "alias": "validation_status",
+          "length": 1024
+        },
+        {
+          "name": "value_location",
+          "type": "esriFieldTypeString",
+          "alias": "value_location",
+          "length": 1024
+        },
+        {
+          "name": "weight_Jefferson",
+          "type": "esriFieldTypeDouble",
+          "alias": "weight_Jefferson"
+        }
+      ],
+      "capabilities": "Query",
+      "hasAttachments": false,
+      "geometryType": "esriGeometryPolyline",
+      "spatialReference": {
+        "wkid": 4326
+      },
+      "timeInfo": {
+        "startTimeField": "target_epoch_ms",
+        "timeReference": {
+          "timeZone": "UTC",
+          "respectsDaylightSaving": false
+        },
+        "timeInterval": 1,
+        "timeIntervalUnits": "esriTimeUnitsDays"
+      },
+      "drawingInfo": {
+        "renderer": {
+          "type": "uniqueValue",
+          "label": "Nitrate concentration (mg/L as N)",
+          "visualVariables": [
+            {
+              "type": "colorInfo",
+              "field": "concentration",
+              "legendOptions": {
+                "title": "mg/L as N (fixed 0-20; endpoints saturate)"
+              },
+              "stops": [
+                {
+                  "value": 0,
+                  "color": [
+                    225,
+                    243,
+                    248,
+                    255
+                  ],
+                  "label": "0"
+                },
+                {
+                  "value": 10,
+                  "color": [
+                    70,
+                    155,
+                    194,
+                    255
+                  ],
+                  "label": "10"
+                },
+                {
+                  "value": 20,
+                  "color": [
+                    8,
+                    60,
+                    105,
+                    255
+                  ],
+                  "label": "20"
+                }
+              ]
+            }
+          ],
+          "field1": "method_id",
+          "defaultSymbol": {
+            "type": "esriSLS",
+            "style": "esriSLSDash",
+            "width": 3,
+            "color": [
+              155,
+              165,
+              171,
+              255
+            ]
+          },
+          "defaultLabel": "Unavailable / no estimate",
+          "uniqueValueInfos": [
+            {
+              "value": "M-SJ",
+              "label": "Experimental interpolation (midpoint)",
+              "symbol": {
+                "type": "esriSLS",
+                "style": "esriSLSDash",
+                "width": 3,
+                "color": [
+                  155,
+                  165,
+                  171,
+                  255
+                ]
+              }
+            },
+            {
+              "value": "M-N",
+              "label": "Constant Jefferson transfer (midpoint)",
+              "symbol": {
+                "type": "esriSLS",
+                "style": "esriSLSDot",
+                "width": 3,
+                "color": [
+                  155,
+                  165,
+                  171,
+                  255
+                ]
+              }
+            },
+            {
+              "value": "M-S",
+              "label": "Constant Redfield transfer (midpoint)",
+              "symbol": {
+                "type": "esriSLS",
+                "style": "esriSLSDashDot",
+                "width": 3,
+                "color": [
+                  155,
+                  165,
+                  171,
+                  255
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 4,
+      "name": "observations",
+      "type": "Feature Layer",
+      "objectIdField": "OBJECTID",
+      "fields": [
+        {
+          "name": "OBJECTID",
+          "type": "esriFieldTypeOID",
+          "alias": "OBJECTID"
+        },
+        {
+          "name": "concentration",
+          "type": "esriFieldTypeDouble",
+          "alias": "concentration"
+        },
+        {
+          "name": "discharge",
+          "type": "esriFieldTypeDouble",
+          "alias": "discharge"
+        },
+        {
+          "name": "discharge_observed_date",
+          "type": "esriFieldTypeString",
+          "alias": "discharge_observed_date",
+          "length": 1024
+        },
+        {
+          "name": "discharge_units",
+          "type": "esriFieldTypeString",
+          "alias": "discharge_units",
+          "length": 1024
+        },
+        {
+          "name": "feature_id",
+          "type": "esriFieldTypeString",
+          "alias": "feature_id",
+          "length": 1024
+        },
+        {
+          "name": "horizon_days",
+          "type": "esriFieldTypeDouble",
+          "alias": "horizon_days"
+        },
+        {
+          "name": "kind",
+          "type": "esriFieldTypeString",
+          "alias": "kind",
+          "length": 1024
+        },
+        {
+          "name": "measured_age_days",
+          "type": "esriFieldTypeDouble",
+          "alias": "measured_age_days"
+        },
+        {
+          "name": "measured_date",
+          "type": "esriFieldTypeString",
+          "alias": "measured_date",
+          "length": 1024
+        },
+        {
+          "name": "measured_quality",
+          "type": "esriFieldTypeString",
+          "alias": "measured_quality",
+          "length": 1024
+        },
+        {
+          "name": "name",
+          "type": "esriFieldTypeString",
+          "alias": "name",
+          "length": 1024
+        },
+        {
+          "name": "nitrate_observed_date",
+          "type": "esriFieldTypeString",
+          "alias": "nitrate_observed_date",
+          "length": 1024
+        },
+        {
+          "name": "observation_snapshot_id",
+          "type": "esriFieldTypeString",
+          "alias": "observation_snapshot_id",
+          "length": 1024
+        },
+        {
+          "name": "quality",
+          "type": "esriFieldTypeString",
+          "alias": "quality",
+          "length": 1024
+        },
+        {
+          "name": "retrieved_at",
+          "type": "esriFieldTypeString",
+          "alias": "retrieved_at",
+          "length": 1024
+        },
+        {
+          "name": "units",
+          "type": "esriFieldTypeString",
+          "alias": "units",
+          "length": 1024
+        }
+      ],
+      "capabilities": "Query",
+      "hasAttachments": false,
+      "geometryType": "esriGeometryPoint",
+      "spatialReference": {
+        "wkid": 4326
+      },
+      "drawingInfo": {
+        "renderer": {
+          "type": "simple",
+          "symbol": {
+            "type": "esriSMS",
+            "style": "esriSMSSquare",
+            "size": 10,
+            "color": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "outline": {
+              "color": [
+                160,
+                90,
+                30,
+                255
+              ],
+              "width": 1.5
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": 5,
+      "name": "network_context",
+      "type": "Feature Layer",
+      "objectIdField": "OBJECTID",
+      "fields": [
+        {
+          "name": "OBJECTID",
+          "type": "esriFieldTypeOID",
+          "alias": "OBJECTID"
+        },
+        {
+          "name": "branch",
+          "type": "esriFieldTypeString",
+          "alias": "branch",
+          "length": 1024
+        },
+        {
+          "name": "reach_id",
+          "type": "esriFieldTypeString",
+          "alias": "reach_id",
+          "length": 1024
+        }
+      ],
+      "capabilities": "Query",
+      "hasAttachments": false,
+      "geometryType": "esriGeometryPolyline",
+      "spatialReference": {
+        "wkid": 4326
+      },
+      "drawingInfo": {
+        "renderer": {
+          "type": "simple",
+          "symbol": {
+            "type": "esriSLS",
+            "style": "esriSLSSolid",
+            "width": 1,
+            "color": [
+              165,
+              185,
+              190,
+              180
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 6,
+      "name": "selection_markers",
+      "type": "Feature Layer",
+      "objectIdField": "OBJECTID",
+      "fields": [
+        {
+          "name": "OBJECTID",
+          "type": "esriFieldTypeOID",
+          "alias": "OBJECTID"
+        },
+        {
+          "name": "chain_end_m",
+          "type": "esriFieldTypeDouble",
+          "alias": "chain_end_m"
+        },
+        {
+          "name": "chain_start_m",
+          "type": "esriFieldTypeDouble",
+          "alias": "chain_start_m"
+        },
+        {
+          "name": "discharge_age_days",
+          "type": "esriFieldTypeDouble",
+          "alias": "discharge_age_days"
+        },
+        {
+          "name": "discharge_approval",
+          "type": "esriFieldTypeString",
+          "alias": "discharge_approval",
+          "length": 1024
+        },
+        {
+          "name": "display_cohort_id",
+          "type": "esriFieldTypeString",
+          "alias": "display_cohort_id",
+          "length": 1024
+        },
+        {
+          "name": "feature_id",
+          "type": "esriFieldTypeString",
+          "alias": "feature_id",
+          "length": 1024
+        },
+        {
+          "name": "forecast_h1",
+          "type": "esriFieldTypeDouble",
+          "alias": "forecast_h1"
+        },
+        {
+          "name": "forecast_h2",
+          "type": "esriFieldTypeDouble",
+          "alias": "forecast_h2"
+        },
+        {
+          "name": "forecast_h3",
+          "type": "esriFieldTypeDouble",
+          "alias": "forecast_h3"
+        },
+        {
+          "name": "forecast_h4",
+          "type": "esriFieldTypeDouble",
+          "alias": "forecast_h4"
+        },
+        {
+          "name": "forecast_h5",
+          "type": "esriFieldTypeDouble",
+          "alias": "forecast_h5"
+        },
+        {
+          "name": "forecast_h6",
+          "type": "esriFieldTypeDouble",
+          "alias": "forecast_h6"
+        },
+        {
+          "name": "forecast_h7",
+          "type": "esriFieldTypeDouble",
+          "alias": "forecast_h7"
+        },
+        {
+          "name": "forecast_reference_date",
+          "type": "esriFieldTypeString",
+          "alias": "forecast_reference_date",
+          "length": 1024
+        },
+        {
+          "name": "geometry_source",
+          "type": "esriFieldTypeString",
+          "alias": "geometry_source",
+          "length": 1024
+        },
+        {
+          "name": "input_status",
+          "type": "esriFieldTypeString",
+          "alias": "input_status",
+          "length": 1024
+        },
+        {
+          "name": "issuance_id",
+          "type": "esriFieldTypeString",
+          "alias": "issuance_id",
+          "length": 1024
+        },
+        {
+          "name": "issue_date",
+          "type": "esriFieldTypeString",
+          "alias": "issue_date",
+          "length": 1024
+        },
+        {
+          "name": "issued_at",
+          "type": "esriFieldTypeString",
+          "alias": "issued_at",
+          "length": 1024
+        },
+        {
+          "name": "kind",
+          "type": "esriFieldTypeString",
+          "alias": "kind",
+          "length": 1024
+        },
+        {
+          "name": "latest_discharge_date",
+          "type": "esriFieldTypeString",
+          "alias": "latest_discharge_date",
+          "length": 1024
+        },
+        {
+          "name": "method",
+          "type": "esriFieldTypeString",
+          "alias": "method",
+          "length": 1024
+        },
+        {
+          "name": "method_id",
+          "type": "esriFieldTypeString",
+          "alias": "method_id",
+          "length": 1024
+        },
+        {
+          "name": "model_reference_date",
+          "type": "esriFieldTypeString",
+          "alias": "model_reference_date",
+          "length": 1024
+        },
+        {
+          "name": "model_sha256",
+          "type": "esriFieldTypeString",
+          "alias": "model_sha256",
+          "length": 1024
+        },
+        {
+          "name": "name",
+          "type": "esriFieldTypeString",
+          "alias": "name",
+          "length": 1024
+        },
+        {
+          "name": "nitrate_approval",
+          "type": "esriFieldTypeString",
+          "alias": "nitrate_approval",
+          "length": 1024
+        },
+        {
+          "name": "observation_age_days",
+          "type": "esriFieldTypeDouble",
+          "alias": "observation_age_days"
+        },
+        {
+          "name": "provisional",
+          "type": "esriFieldTypeDouble",
+          "alias": "provisional"
+        },
+        {
+          "name": "reach_id",
+          "type": "esriFieldTypeString",
+          "alias": "reach_id",
+          "length": 1024
+        },
+        {
+          "name": "reason",
+          "type": "esriFieldTypeString",
+          "alias": "reason",
+          "length": 1024
+        },
+        {
+          "name": "reference",
+          "type": "esriFieldTypeDouble",
+          "alias": "reference"
+        },
+        {
+          "name": "site_id",
+          "type": "esriFieldTypeString",
+          "alias": "site_id",
+          "length": 1024
+        },
+        {
+          "name": "supporting_stations",
+          "type": "esriFieldTypeString",
+          "alias": "supporting_stations",
+          "length": 1024
+        },
+        {
+          "name": "target_h1",
+          "type": "esriFieldTypeString",
+          "alias": "target_h1",
+          "length": 1024
+        },
+        {
+          "name": "target_h2",
+          "type": "esriFieldTypeString",
+          "alias": "target_h2",
+          "length": 1024
+        },
+        {
+          "name": "target_h3",
+          "type": "esriFieldTypeString",
+          "alias": "target_h3",
+          "length": 1024
+        },
+        {
+          "name": "target_h4",
+          "type": "esriFieldTypeString",
+          "alias": "target_h4",
+          "length": 1024
+        },
+        {
+          "name": "target_h5",
+          "type": "esriFieldTypeString",
+          "alias": "target_h5",
+          "length": 1024
+        },
+        {
+          "name": "target_h6",
+          "type": "esriFieldTypeString",
+          "alias": "target_h6",
+          "length": 1024
+        },
+        {
+          "name": "target_h7",
+          "type": "esriFieldTypeString",
+          "alias": "target_h7",
+          "length": 1024
+        },
+        {
+          "name": "training_target_end",
+          "type": "esriFieldTypeString",
+          "alias": "training_target_end",
+          "length": 1024
+        },
+        {
+          "name": "units",
+          "type": "esriFieldTypeString",
+          "alias": "units",
+          "length": 1024
+        },
+        {
+          "name": "validation_status",
+          "type": "esriFieldTypeString",
+          "alias": "validation_status",
+          "length": 1024
+        },
+        {
+          "name": "value_location",
+          "type": "esriFieldTypeString",
+          "alias": "value_location",
+          "length": 1024
+        },
+        {
+          "name": "weight_Jefferson",
+          "type": "esriFieldTypeDouble",
+          "alias": "weight_Jefferson"
+        }
+      ],
+      "capabilities": "Query",
+      "hasAttachments": false,
+      "geometryType": "esriGeometryPoint",
+      "spatialReference": {
+        "wkid": 4326
+      },
+      "drawingInfo": {
+        "renderer": {
+          "type": "simple",
+          "symbol": {
+            "type": "esriSMS",
+            "style": "esriSMSDiamond",
+            "size": 11,
+            "color": [
+              255,
+              167,
+              38,
+              255
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "tables": [
+    {
+      "id": 7,
+      "name": "seven_day_series",
+      "type": "Table",
+      "objectIdField": "OBJECTID",
+      "fields": [
+        {
+          "name": "OBJECTID",
+          "type": "esriFieldTypeOID",
+          "alias": "OBJECTID"
+        },
+        {
+          "name": "chain_end_m",
+          "type": "esriFieldTypeDouble",
+          "alias": "chain_end_m"
+        },
+        {
+          "name": "chain_start_m",
+          "type": "esriFieldTypeDouble",
+          "alias": "chain_start_m"
+        },
+        {
+          "name": "concentration",
+          "type": "esriFieldTypeDouble",
+          "alias": "concentration"
+        },
+        {
+          "name": "discharge_age_days",
+          "type": "esriFieldTypeDouble",
+          "alias": "discharge_age_days"
+        },
+        {
+          "name": "discharge_approval",
+          "type": "esriFieldTypeString",
+          "alias": "discharge_approval",
+          "length": 1024
+        },
+        {
+          "name": "display_cohort_id",
+          "type": "esriFieldTypeString",
+          "alias": "display_cohort_id",
+          "length": 1024
+        },
+        {
+          "name": "feature_id",
+          "type": "esriFieldTypeString",
+          "alias": "feature_id",
+          "length": 1024
+        },
+        {
+          "name": "forecast_h1",
+          "type": "esriFieldTypeDouble",
+          "alias": "forecast_h1"
+        },
+        {
+          "name": "forecast_h2",
+          "type": "esriFieldTypeDouble",
+          "alias": "forecast_h2"
+        },
+        {
+          "name": "forecast_h3",
+          "type": "esriFieldTypeDouble",
+          "alias": "forecast_h3"
+        },
+        {
+          "name": "forecast_h4",
+          "type": "esriFieldTypeDouble",
+          "alias": "forecast_h4"
+        },
+        {
+          "name": "forecast_h5",
+          "type": "esriFieldTypeDouble",
+          "alias": "forecast_h5"
+        },
+        {
+          "name": "forecast_h6",
+          "type": "esriFieldTypeDouble",
+          "alias": "forecast_h6"
+        },
+        {
+          "name": "forecast_h7",
+          "type": "esriFieldTypeDouble",
+          "alias": "forecast_h7"
+        },
+        {
+          "name": "forecast_reference_date",
+          "type": "esriFieldTypeString",
+          "alias": "forecast_reference_date",
+          "length": 1024
+        },
+        {
+          "name": "geometry_source",
+          "type": "esriFieldTypeString",
+          "alias": "geometry_source",
+          "length": 1024
+        },
+        {
+          "name": "horizon_days",
+          "type": "esriFieldTypeDouble",
+          "alias": "horizon_days"
+        },
+        {
+          "name": "input_status",
+          "type": "esriFieldTypeString",
+          "alias": "input_status",
+          "length": 1024
+        },
+        {
+          "name": "issuance_id",
+          "type": "esriFieldTypeString",
+          "alias": "issuance_id",
+          "length": 1024
+        },
+        {
+          "name": "issue_date",
+          "type": "esriFieldTypeString",
+          "alias": "issue_date",
+          "length": 1024
+        },
+        {
+          "name": "issued_at",
+          "type": "esriFieldTypeString",
+          "alias": "issued_at",
+          "length": 1024
+        },
+        {
+          "name": "kind",
+          "type": "esriFieldTypeString",
+          "alias": "kind",
+          "length": 1024
+        },
+        {
+          "name": "latest_discharge_date",
+          "type": "esriFieldTypeString",
+          "alias": "latest_discharge_date",
+          "length": 1024
+        },
+        {
+          "name": "measured_age_days",
+          "type": "esriFieldTypeDouble",
+          "alias": "measured_age_days"
+        },
+        {
+          "name": "measured_date",
+          "type": "esriFieldTypeString",
+          "alias": "measured_date",
+          "length": 1024
+        },
+        {
+          "name": "measured_quality",
+          "type": "esriFieldTypeString",
+          "alias": "measured_quality",
+          "length": 1024
+        },
+        {
+          "name": "method",
+          "type": "esriFieldTypeString",
+          "alias": "method",
+          "length": 1024
+        },
+        {
+          "name": "method_id",
+          "type": "esriFieldTypeString",
+          "alias": "method_id",
+          "length": 1024
+        },
+        {
+          "name": "model_reference_date",
+          "type": "esriFieldTypeString",
+          "alias": "model_reference_date",
+          "length": 1024
+        },
+        {
+          "name": "model_sha256",
+          "type": "esriFieldTypeString",
+          "alias": "model_sha256",
+          "length": 1024
+        },
+        {
+          "name": "name",
+          "type": "esriFieldTypeString",
+          "alias": "name",
+          "length": 1024
+        },
+        {
+          "name": "nitrate_approval",
+          "type": "esriFieldTypeString",
+          "alias": "nitrate_approval",
+          "length": 1024
+        },
+        {
+          "name": "observation_age_days",
+          "type": "esriFieldTypeDouble",
+          "alias": "observation_age_days"
+        },
+        {
+          "name": "observation_snapshot_id",
+          "type": "esriFieldTypeString",
+          "alias": "observation_snapshot_id",
+          "length": 1024
+        },
+        {
+          "name": "provisional",
+          "type": "esriFieldTypeDouble",
+          "alias": "provisional"
+        },
+        {
+          "name": "reach_id",
+          "type": "esriFieldTypeString",
+          "alias": "reach_id",
+          "length": 1024
+        },
+        {
+          "name": "reason",
+          "type": "esriFieldTypeString",
+          "alias": "reason",
+          "length": 1024
+        },
+        {
+          "name": "reference",
+          "type": "esriFieldTypeDouble",
+          "alias": "reference"
+        },
+        {
+          "name": "retrieved_at",
+          "type": "esriFieldTypeString",
+          "alias": "retrieved_at",
+          "length": 1024
+        },
+        {
+          "name": "site_id",
+          "type": "esriFieldTypeString",
+          "alias": "site_id",
+          "length": 1024
+        },
+        {
+          "name": "status",
+          "type": "esriFieldTypeString",
+          "alias": "status",
+          "length": 1024
+        },
+        {
+          "name": "supporting_stations",
+          "type": "esriFieldTypeString",
+          "alias": "supporting_stations",
+          "length": 1024
+        },
+        {
+          "name": "target_date",
+          "type": "esriFieldTypeString",
+          "alias": "target_date",
+          "length": 1024
+        },
+        {
+          "name": "target_epoch_ms",
+          "type": "esriFieldTypeDate",
+          "alias": "target_epoch_ms"
+        },
+        {
+          "name": "target_h1",
+          "type": "esriFieldTypeString",
+          "alias": "target_h1",
+          "length": 1024
+        },
+        {
+          "name": "target_h2",
+          "type": "esriFieldTypeString",
+          "alias": "target_h2",
+          "length": 1024
+        },
+        {
+          "name": "target_h3",
+          "type": "esriFieldTypeString",
+          "alias": "target_h3",
+          "length": 1024
+        },
+        {
+          "name": "target_h4",
+          "type": "esriFieldTypeString",
+          "alias": "target_h4",
+          "length": 1024
+        },
+        {
+          "name": "target_h5",
+          "type": "esriFieldTypeString",
+          "alias": "target_h5",
+          "length": 1024
+        },
+        {
+          "name": "target_h6",
+          "type": "esriFieldTypeString",
+          "alias": "target_h6",
+          "length": 1024
+        },
+        {
+          "name": "target_h7",
+          "type": "esriFieldTypeString",
+          "alias": "target_h7",
+          "length": 1024
+        },
+        {
+          "name": "training_target_end",
+          "type": "esriFieldTypeString",
+          "alias": "training_target_end",
+          "length": 1024
+        },
+        {
+          "name": "units",
+          "type": "esriFieldTypeString",
+          "alias": "units",
+          "length": 1024
+        },
+        {
+          "name": "validation_status",
+          "type": "esriFieldTypeString",
+          "alias": "validation_status",
+          "length": 1024
+        },
+        {
+          "name": "value_location",
+          "type": "esriFieldTypeString",
+          "alias": "value_location",
+          "length": 1024
+        },
+        {
+          "name": "weight_Jefferson",
+          "type": "esriFieldTypeDouble",
+          "alias": "weight_Jefferson"
+        }
+      ],
+      "capabilities": "Query",
+      "hasAttachments": false
+    }
+  ]
+}

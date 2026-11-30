@@ -1,0 +1,917 @@
+{
+  "pages": {
+    "page_0": {
+      "id": "page_0",
+      "mode": "AUTO_SCROLL",
+      "type": "NORMAL",
+      "layout": {
+        "LARGE": "layout_desktop_flow",
+        "MEDIUM": "layout_desktop_flow",
+        "SMALL": "layout_phone"
+      },
+      "isDefault": true,
+      "isVisible": true,
+      "label": "Page 1"
+    }
+  },
+  "layouts": {
+    "layout_map_tools": {
+      "type": "FIXED",
+      "content": {},
+      "label": "Map FixedLayout"
+    },
+    "layout_map_tools_small": {
+      "type": "FIXED",
+      "content": {},
+      "label": "Map FixedLayout"
+    },
+    "layout_desktop": {
+      "type": "FIXED",
+      "content": {
+        "0": {
+          "type": "WIDGET",
+          "widgetId": "widget_title",
+          "bbox": {
+            "left": "0%",
+            "top": "0%",
+            "width": "70%",
+            "height": "96px"
+          },
+          "setting": {
+            "autoProps": {
+              "left": false,
+              "top": false,
+              "width": "CUSTOM",
+              "height": "CUSTOM"
+            }
+          }
+        },
+        "1": {
+          "type": "WIDGET",
+          "widgetId": "widget_map",
+          "bbox": {
+            "left": "0%",
+            "top": "96px",
+            "width": "70%",
+            "height": "664px"
+          },
+          "setting": {
+            "autoProps": {
+              "left": false,
+              "top": false,
+              "width": "CUSTOM",
+              "height": "CUSTOM"
+            }
+          }
+        },
+        "3": {
+          "type": "WIDGET",
+          "widgetId": "widget_day",
+          "bbox": {
+            "left": "70%",
+            "top": "0%",
+            "width": "30%",
+            "height": "96px"
+          }
+        },
+        "4": {
+          "type": "WIDGET",
+          "widgetId": "widget_details",
+          "bbox": {
+            "left": "70%",
+            "top": "96px",
+            "width": "30%",
+            "height": "664px"
+          },
+          "setting": {
+            "autoProps": {
+              "left": false,
+              "top": false,
+              "width": "CUSTOM",
+              "height": "CUSTOM"
+            }
+          }
+        }
+      },
+      "order": [
+        "0",
+        "1",
+        "3",
+        "4"
+      ],
+      "label": "Default"
+    },
+    "layout_phone": {
+      "type": "FLOW",
+      "content": {
+        "0": {
+          "type": "WIDGET",
+          "widgetId": "widget_phone_shell",
+          "bbox": {
+            "width": "100%",
+            "height": 1344
+          },
+          "setting": {
+            "heightMode": "fixed"
+          }
+        }
+      },
+      "order": [
+        "0"
+      ]
+    },
+    "layout_desktop_flow": {
+      "type": "FLOW",
+      "content": {
+        "0": {
+          "type": "WIDGET",
+          "widgetId": "widget_desktop_shell",
+          "bbox": {
+            "width": "100%",
+            "height": 760
+          },
+          "setting": {
+            "heightMode": "fixed"
+          }
+        }
+      },
+      "order": [
+        "0"
+      ]
+    },
+    "layout_phone_workspace": {
+      "type": "FIXED",
+      "content": {
+        "0": {
+          "type": "WIDGET",
+          "widgetId": "widget_title",
+          "bbox": {
+            "left": "0%",
+            "top": "0px",
+            "width": "100%",
+            "height": "116px"
+          },
+          "setting": {
+            "autoProps": {
+              "width": "CUSTOM",
+              "height": "CUSTOM"
+            }
+          }
+        },
+        "1": {
+          "type": "WIDGET",
+          "widgetId": "widget_day",
+          "bbox": {
+            "left": "0%",
+            "top": "116px",
+            "width": "100%",
+            "height": "88px"
+          },
+          "setting": {
+            "autoProps": {
+              "width": "CUSTOM",
+              "height": "CUSTOM"
+            }
+          }
+        },
+        "2": {
+          "type": "WIDGET",
+          "widgetId": "widget_map",
+          "bbox": {
+            "left": "0%",
+            "top": "204px",
+            "width": "100%",
+            "height": "360px"
+          },
+          "setting": {
+            "autoProps": {
+              "width": "CUSTOM",
+              "height": "CUSTOM"
+            }
+          }
+        },
+        "3": {
+          "type": "WIDGET",
+          "widgetId": "widget_details",
+          "bbox": {
+            "left": "0%",
+            "top": "564px",
+            "width": "100%",
+            "height": "780px"
+          },
+          "setting": {
+            "autoProps": {
+              "width": "CUSTOM",
+              "height": "CUSTOM"
+            }
+          }
+        }
+      },
+      "order": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ]
+    }
+  },
+  "exbVersion": "1.22.0",
+  "mainSizeMode": "LARGE",
+  "theme": "themes/default/",
+  "forBuilderAttributes": {
+    "lockLayout": false
+  },
+  "template": "blankfullscreen",
+  "widgets": {
+    "widget_map": {
+      "id": "widget_map",
+      "uri": "widgets/arcgis/arcgis-map/",
+      "version": "1.22.0",
+      "label": "Forecast map",
+      "config": {
+        "toolConfig": {
+          "canZoom": true,
+          "canHome": true,
+          "canSearch": false,
+          "canNavigation": true,
+          "canSelect": false,
+          "canScaleBar": true
+        },
+        "isUseCustomMapState": false,
+        "initialMapDataSourceID": "dataSource_1",
+        "disablePopUp": true,
+        "showPopupUponSelection": false,
+        "popupDockPosition": ""
+      },
+      "layouts": {
+        "MapFixedLayout": {
+          "LARGE": "layout_map_tools",
+          "SMALL": "layout_map_tools_small",
+          "MEDIUM": "layout_map_tools"
+        }
+      },
+      "useDataSources": [
+        {
+          "dataSourceId": "dataSource_1",
+          "mainDataSourceId": "dataSource_1"
+        }
+      ],
+      "dataActions": {
+        "showOnMap": {
+          "config": {
+            "isUseCustomSymbol": true,
+            "isOperationalLayer": true,
+            "symbolOption": {
+              "pointSymbol": {
+                "type": "esriSMS",
+                "color": [
+                  255,
+                  255,
+                  0,
+                  150
+                ],
+                "angle": 0,
+                "xoffset": 0,
+                "yoffset": 0,
+                "size": 12,
+                "style": "esriSMSCircle",
+                "outline": {
+                  "type": "esriSLS",
+                  "color": [
+                    255,
+                    255,
+                    0,
+                    150
+                  ],
+                  "width": 1,
+                  "style": "esriSLSSolid"
+                }
+              },
+              "polylineSymbol": {
+                "type": "esriSLS",
+                "color": [
+                  255,
+                  255,
+                  0,
+                  150
+                ],
+                "width": 0.75,
+                "style": "esriSLSSolid"
+              },
+              "polygonSymbol": {
+                "type": "esriSFS",
+                "color": [
+                  255,
+                  255,
+                  0,
+                  150
+                ],
+                "outline": {
+                  "type": "esriSLS",
+                  "color": [
+                    255,
+                    255,
+                    0,
+                    150
+                  ],
+                  "width": 1,
+                  "style": "esriSLSSolid"
+                },
+                "style": "esriSFSSolid"
+              }
+            }
+          }
+        }
+      }
+    },
+    "widget_title": {
+      "id": "widget_title",
+      "uri": "widgets/common/text/",
+      "version": "1.22.0",
+      "label": "Forecast status",
+      "config": {
+        "text": "<p style=\"font-family:Arial;font-size:20px;margin:8px 16px 4px;color:#12364b\"><strong>Raccoon River nitrate</strong> | mg/L as N</p><p style=\"font-family:Arial;font-size:12px;margin:0 16px\">Select a station or river, then choose View. Reference, actual issuance and target dates are in the details.<br />Measurements are dated daily means. River estimates are experimental midpoints/transfers. River values represent stored sections.</p>",
+        "style": {
+          "wrap": true,
+          "verticalAlign": "start"
+        }
+      }
+    },
+    "widget_day": {
+      "uri": "widgets/common/filter/",
+      "version": "1.22.0",
+      "config": {
+        "groupByLayer": false,
+        "logicalOperator": "AND",
+        "custom": false,
+        "resetAll": false,
+        "turnOffAll": false,
+        "arrangeType": "BLOCK",
+        "triggerType": "TOGGLE",
+        "omitInternalStyle": true,
+        "filterItems": [
+          {
+            "type": "GROUP",
+            "name": "Observation / forecast",
+            "useDataSources": [
+              {
+                "dataSourceId": "dataSource_1-river_forecasts",
+                "mainDataSourceId": "dataSource_1-river_forecasts",
+                "rootDataSourceId": "dataSource_1",
+                "fields": [
+                  "horizon_days"
+                ]
+              },
+              {
+                "dataSourceId": "dataSource_1-station_forecasts",
+                "mainDataSourceId": "dataSource_1-station_forecasts",
+                "rootDataSourceId": "dataSource_1",
+                "fields": [
+                  "horizon_days"
+                ]
+              },
+              {
+                "dataSourceId": "dataSource_1-seven_day_series",
+                "mainDataSourceId": "dataSource_1-seven_day_series",
+                "rootDataSourceId": "dataSource_1",
+                "fields": [
+                  "horizon_days"
+                ]
+              },
+              {
+                "dataSourceId": "dataSource_1-observations",
+                "mainDataSourceId": "dataSource_1-observations",
+                "rootDataSourceId": "dataSource_1",
+                "fields": [
+                  "horizon_days"
+                ]
+              }
+            ],
+            "sqlExprObjForGroup": [
+              {
+                "dataSourceId": "dataSource_1-river_forecasts",
+                "fieldList": [
+                  "horizon_days"
+                ],
+                "logicalOperator": "AND",
+                "clause": {
+                  "type": "SINGLE",
+                  "jimuFieldName": "horizon_days",
+                  "operator": "NUMBER_OPERATOR_IS",
+                  "displayType": "USE_ASK_FOR_VALUE",
+                  "askForValueOptions": {
+                    "label": "View",
+                    "display": "INLINE",
+                    "hint": "",
+                    "cascade": "NONE"
+                  },
+                  "displayLabel": null,
+                  "valueOptions": {
+                    "isValid": true,
+                    "sourceType": "UNIQUE_PREDEFINED",
+                    "inputEditor": "UNIQUE_PREDEFINED_SELECTOR",
+                    "value": [
+                      {
+                        "value": 0,
+                        "label": "Latest measured nitrate",
+                        "alias": "Latest measured nitrate",
+                        "selected": false
+                      },
+                      {
+                        "value": 1,
+                        "label": "H1",
+                        "alias": "H1",
+                        "selected": true
+                      },
+                      {
+                        "value": 2,
+                        "label": "H2",
+                        "alias": "H2",
+                        "selected": false
+                      },
+                      {
+                        "value": 3,
+                        "label": "H3",
+                        "alias": "H3",
+                        "selected": false
+                      },
+                      {
+                        "value": 4,
+                        "label": "H4",
+                        "alias": "H4",
+                        "selected": false
+                      },
+                      {
+                        "value": 5,
+                        "label": "H5",
+                        "alias": "H5",
+                        "selected": false
+                      },
+                      {
+                        "value": 6,
+                        "label": "H6",
+                        "alias": "H6",
+                        "selected": false
+                      },
+                      {
+                        "value": 7,
+                        "label": "H7",
+                        "alias": "H7",
+                        "selected": false
+                      }
+                    ],
+                    "inputEditorAtRuntime": "SIMPLE_SELECT"
+                  }
+                }
+              },
+              {
+                "dataSourceId": "dataSource_1-station_forecasts",
+                "fieldList": [
+                  "horizon_days"
+                ],
+                "logicalOperator": "AND"
+              },
+              {
+                "dataSourceId": "dataSource_1-seven_day_series",
+                "fieldList": [
+                  "horizon_days"
+                ],
+                "logicalOperator": "AND"
+              },
+              {
+                "dataSourceId": "dataSource_1-observations",
+                "fieldList": [
+                  "horizon_days"
+                ],
+                "logicalOperator": "AND"
+              }
+            ],
+            "autoApplyWhenWidgetOpen": true,
+            "collapseFilterExprs": false
+          }
+        ]
+      },
+      "id": "widget_day",
+      "style": {
+        "background": {
+          "color": "",
+          "fillType": "fill",
+          "image": {
+            "url": ""
+          }
+        }
+      },
+      "label": "Measured nitrate or forecast day",
+      "useDataSources": [
+        {
+          "dataSourceId": "dataSource_1-river_forecasts",
+          "mainDataSourceId": "dataSource_1-river_forecasts",
+          "rootDataSourceId": "dataSource_1",
+          "fields": [
+            "horizon_days"
+          ]
+        },
+        {
+          "dataSourceId": "dataSource_1-station_forecasts",
+          "mainDataSourceId": "dataSource_1-station_forecasts",
+          "rootDataSourceId": "dataSource_1",
+          "fields": [
+            "horizon_days"
+          ]
+        },
+        {
+          "dataSourceId": "dataSource_1-seven_day_series",
+          "mainDataSourceId": "dataSource_1-seven_day_series",
+          "rootDataSourceId": "dataSource_1",
+          "fields": [
+            "horizon_days"
+          ]
+        },
+        {
+          "dataSourceId": "dataSource_1-observations",
+          "mainDataSourceId": "dataSource_1-observations",
+          "rootDataSourceId": "dataSource_1",
+          "fields": [
+            "horizon_days"
+          ]
+        }
+      ]
+    },
+    "widget_details": {
+      "id": "widget_details",
+      "uri": "widgets/arcgis/feature-info/",
+      "version": "1.22.0",
+      "label": "Location forecast and seven-day chart",
+      "config": {
+        "limitGraphics": false,
+        "maxGraphics": 0,
+        "title": false,
+        "fields": true,
+        "media": true,
+        "attachments": false,
+        "lastEditInfo": false,
+        "noDataMessage": "Select a station or a river section on the map.",
+        "styleType": "usePopupDefined",
+        "style": {
+          "textColor": "",
+          "fontSizeType": "auto",
+          "fontSize": {
+            "distance": 14,
+            "unit": "px"
+          },
+          "backgroundColor": ""
+        },
+        "useMapWidget": false,
+        "dsConfigs": [
+          {
+            "id": "6008bdc0-e7f7-11f1-9d65-b7833799419b",
+            "label": "Raccoon nitrate private trial 20261124 - Seven day series",
+            "useDataSourceId": "dataSource_1-seven_day_series",
+            "contentConfig": {
+              "title": false,
+              "fields": true,
+              "media": true,
+              "attachments": false,
+              "lastEditInfo": false
+            }
+          }
+        ],
+        "featureNavigator": true,
+        "clearSelection": false,
+        "showCount": true
+      },
+      "useMapWidgetIds": [],
+      "dataActions": {},
+      "useDataSources": [
+        {
+          "dataSourceId": "dataSource_1-seven_day_series",
+          "mainDataSourceId": "dataSource_1-seven_day_series",
+          "rootDataSourceId": "dataSource_1"
+        }
+      ]
+    },
+    "widget_desktop_shell": {
+      "id": "widget_desktop_shell",
+      "uri": "widgets/layout/fixed/",
+      "config": {},
+      "layouts": {
+        "DEFAULT": {
+          "LARGE": "layout_desktop",
+          "MEDIUM": "layout_desktop"
+        }
+      },
+      "style": {
+        "background": {
+          "color": "#ffffff"
+        }
+      },
+      "version": "1.22.0",
+      "label": "Desktop forecast workspace"
+    },
+    "widget_phone_shell": {
+      "id": "widget_phone_shell",
+      "uri": "widgets/layout/fixed/",
+      "config": {},
+      "layouts": {
+        "DEFAULT": {
+          "LARGE": "layout_phone_workspace",
+          "MEDIUM": "layout_phone_workspace",
+          "SMALL": "layout_phone_workspace"
+        }
+      },
+      "style": {
+        "background": {
+          "color": "#ffffff"
+        }
+      },
+      "version": "1.22.0",
+      "label": "Phone nitrate workspace"
+    }
+  },
+  "widgetsManifest": {},
+  "views": {},
+  "sections": {},
+  "dialogs": {},
+  "dataSources": {
+    "dataSource_1": {
+      "id": "dataSource_1",
+      "type": "WEB_MAP",
+      "itemId": "WEBMAP_ITEM_ID",
+      "portalUrl": "https://www.arcgis.com/",
+      "sourceLabel": "Raccoon nitrate private forecast map"
+    }
+  },
+  "messageConfigs": {
+    "selection_station_locations": {
+      "id": "selection_station_locations",
+      "dataSourceId": "dataSource_1-station_locations",
+      "messageType": "DATA_RECORDS_SELECTION_CHANGE",
+      "enable": true,
+      "actions": [
+        {
+          "actionId": "stable-location-station_locations",
+          "messageDataSourceId": "dataSource_1-station_locations",
+          "sectionId": null,
+          "actionName": "filter data record action",
+          "config": {
+            "messageUseDataSource": {
+              "dataSourceId": "dataSource_1-station_locations",
+              "mainDataSourceId": "dataSource_1-station_locations",
+              "rootDataSourceId": "dataSource_1",
+              "fields": [
+                "feature_id",
+                "issuance_id"
+              ]
+            },
+            "actionUseDataSource": {
+              "dataSourceId": "dataSource_1-seven_day_series",
+              "mainDataSourceId": "dataSource_1-seven_day_series",
+              "rootDataSourceId": "dataSource_1",
+              "fields": [
+                "feature_id",
+                "issuance_id"
+              ]
+            },
+            "sqlExprObj": null,
+            "enabledDataRelationShip": true,
+            "enableQueryWithCurrentExtent": false,
+            "connectionType": null,
+            "fieldConditions": [
+              {
+                "messageField": "feature_id",
+                "actionField": "feature_id"
+              },
+              {
+                "messageField": "issuance_id",
+                "actionField": "issuance_id"
+              }
+            ]
+          },
+          "version": "1.22.0",
+          "useDataSources": [
+            {
+              "dataSourceId": "dataSource_1-station_locations",
+              "mainDataSourceId": "dataSource_1-station_locations",
+              "rootDataSourceId": "dataSource_1",
+              "fields": [
+                "feature_id",
+                "issuance_id"
+              ]
+            },
+            {
+              "dataSourceId": "dataSource_1-seven_day_series",
+              "mainDataSourceId": "dataSource_1-seven_day_series",
+              "rootDataSourceId": "dataSource_1",
+              "fields": [
+                "feature_id",
+                "issuance_id"
+              ]
+            }
+          ]
+        },
+        {
+          "actionId": "stable-location-marker-station_locations",
+          "messageDataSourceId": "dataSource_1-station_locations",
+          "sectionId": null,
+          "actionName": "select data record action",
+          "config": {
+            "messageUseDataSource": {
+              "dataSourceId": "dataSource_1-station_locations",
+              "mainDataSourceId": "dataSource_1-station_locations",
+              "rootDataSourceId": "dataSource_1",
+              "fields": [
+                "feature_id",
+                "issuance_id"
+              ]
+            },
+            "actionUseDataSource": {
+              "dataSourceId": "dataSource_1-selection_markers",
+              "mainDataSourceId": "dataSource_1-selection_markers",
+              "rootDataSourceId": "dataSource_1",
+              "fields": [
+                "feature_id",
+                "issuance_id"
+              ]
+            },
+            "sqlExprObj": null,
+            "enabledDataRelationShip": true,
+            "enableQueryWithCurrentExtent": false,
+            "connectionType": null,
+            "fieldConditions": [
+              {
+                "messageField": "feature_id",
+                "actionField": "feature_id"
+              },
+              {
+                "messageField": "issuance_id",
+                "actionField": "issuance_id"
+              }
+            ]
+          },
+          "version": "1.22.0",
+          "useDataSources": [
+            {
+              "dataSourceId": "dataSource_1-station_locations",
+              "mainDataSourceId": "dataSource_1-station_locations",
+              "rootDataSourceId": "dataSource_1",
+              "fields": [
+                "feature_id",
+                "issuance_id"
+              ]
+            },
+            {
+              "dataSourceId": "dataSource_1-selection_markers",
+              "mainDataSourceId": "dataSource_1-selection_markers",
+              "rootDataSourceId": "dataSource_1",
+              "fields": [
+                "feature_id",
+                "issuance_id"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "selection_river_locations": {
+      "id": "selection_river_locations",
+      "dataSourceId": "dataSource_1-river_locations",
+      "messageType": "DATA_RECORDS_SELECTION_CHANGE",
+      "enable": true,
+      "actions": [
+        {
+          "actionId": "stable-location-river_locations",
+          "messageDataSourceId": "dataSource_1-river_locations",
+          "sectionId": null,
+          "actionName": "filter data record action",
+          "config": {
+            "messageUseDataSource": {
+              "dataSourceId": "dataSource_1-river_locations",
+              "mainDataSourceId": "dataSource_1-river_locations",
+              "rootDataSourceId": "dataSource_1",
+              "fields": [
+                "feature_id",
+                "issuance_id"
+              ]
+            },
+            "actionUseDataSource": {
+              "dataSourceId": "dataSource_1-seven_day_series",
+              "mainDataSourceId": "dataSource_1-seven_day_series",
+              "rootDataSourceId": "dataSource_1",
+              "fields": [
+                "feature_id",
+                "issuance_id"
+              ]
+            },
+            "sqlExprObj": null,
+            "enabledDataRelationShip": true,
+            "enableQueryWithCurrentExtent": false,
+            "connectionType": null,
+            "fieldConditions": [
+              {
+                "messageField": "feature_id",
+                "actionField": "feature_id"
+              },
+              {
+                "messageField": "issuance_id",
+                "actionField": "issuance_id"
+              }
+            ]
+          },
+          "version": "1.22.0",
+          "useDataSources": [
+            {
+              "dataSourceId": "dataSource_1-river_locations",
+              "mainDataSourceId": "dataSource_1-river_locations",
+              "rootDataSourceId": "dataSource_1",
+              "fields": [
+                "feature_id",
+                "issuance_id"
+              ]
+            },
+            {
+              "dataSourceId": "dataSource_1-seven_day_series",
+              "mainDataSourceId": "dataSource_1-seven_day_series",
+              "rootDataSourceId": "dataSource_1",
+              "fields": [
+                "feature_id",
+                "issuance_id"
+              ]
+            }
+          ]
+        },
+        {
+          "actionId": "stable-location-marker-river_locations",
+          "messageDataSourceId": "dataSource_1-river_locations",
+          "sectionId": null,
+          "actionName": "select data record action",
+          "config": {
+            "messageUseDataSource": {
+              "dataSourceId": "dataSource_1-river_locations",
+              "mainDataSourceId": "dataSource_1-river_locations",
+              "rootDataSourceId": "dataSource_1",
+              "fields": [
+                "feature_id",
+                "issuance_id"
+              ]
+            },
+            "actionUseDataSource": {
+              "dataSourceId": "dataSource_1-selection_markers",
+              "mainDataSourceId": "dataSource_1-selection_markers",
+              "rootDataSourceId": "dataSource_1",
+              "fields": [
+                "feature_id",
+                "issuance_id"
+              ]
+            },
+            "sqlExprObj": null,
+            "enabledDataRelationShip": true,
+            "enableQueryWithCurrentExtent": false,
+            "connectionType": null,
+            "fieldConditions": [
+              {
+                "messageField": "feature_id",
+                "actionField": "feature_id"
+              },
+              {
+                "messageField": "issuance_id",
+                "actionField": "issuance_id"
+              }
+            ]
+          },
+          "version": "1.22.0",
+          "useDataSources": [
+            {
+              "dataSourceId": "dataSource_1-river_locations",
+              "mainDataSourceId": "dataSource_1-river_locations",
+              "rootDataSourceId": "dataSource_1",
+              "fields": [
+                "feature_id",
+                "issuance_id"
+              ]
+            },
+            {
+              "dataSourceId": "dataSource_1-selection_markers",
+              "mainDataSourceId": "dataSource_1-selection_markers",
+              "rootDataSourceId": "dataSource_1",
+              "fields": [
+                "feature_id",
+                "issuance_id"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "attributes": {
+    "portalUrl": "https://www.arcgis.com/",
+    "title": "Raccoon River nitrate forecasts"
+  },
+  "pageStructure": [
+    {
+      "page_0": []
+    }
+  ],
+  "timestamp": "1795535265093",
+  "lastEditor": "danquahr@iastate.edu_ISUGISF"
+}

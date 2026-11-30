@@ -1,0 +1,57 @@
+AI USE DOCUMENTATION
+Ralph Danquah-Acquah
+ABE 5560 GIS Programming and Automation
+Project: Raccoon River Nitrate Forecasting Application
+30 November 2026
+
+DEVELOPMENT APPROACH
+I developed the GIS workflow through an iterative process involving my own
+coding and assistance from OpenAI ChatGPT and Codex. I wrote portions of the
+code, edited scripts, ran the workflow and investigated errors. I used Codex
+to explain unfamiliar code, suggest approaches, generate or revise code, and
+help troubleshoot problems encountered during development.
+
+I supplied errors, described intended behaviour and requested specific changes.
+I reviewed suggestions, made further edits and checked the resulting behaviour.
+
+
+
+PROMPTS
+Below are some examples  requests made during development.
+
+
+
+"I ran this part of my script and received the error below. Review the relevant
+function, explain the cause and suggest a correction. Keep the changes focused
+on the failing step."
+
+
+
+"I edited this function, but the output differs from what I expected. Help me
+trace the inputs and intermediate results so I understand where the problem
+occurs."
+
+
+
+"Help me connect these functions to the Python toolbox. Review the parameters,
+execution methods and error messages. Explain the changes so I understand how
+the toolbox calls my scripts."
+
+
+
+"The application loads, but selecting a station does not consistently display
+its details. Help me investigate the layer configuration and selection behaviour,
+then explain the correction."
+
+
+
+"Review how my code handles the observation reference date, issuance time and
+seven forecast dates. Help me correct inconsistent labels while preserving
+the intended forecast horizons."
+
+
+
+"Explain this function step by step, including its inputs and returned output.
+Review my comments and suggest clearer explanations of the processing blocks."
+
+
