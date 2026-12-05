@@ -1,223 +1,256 @@
 RACCOON RIVER NITRATE MAPPER
 Ralph Danquah-Acquah | danquahr@iastate.edu
-Updated: 30 November 2026
+ABE 5560 GIS Programming and Automation
+Updated: 3 December 2026
 
-ABOUT THE PROJECT
-
-Raccoon River Nitrate Mapper displays seven-day nitrate forecasts for four USGS
-monitoring stations in Iowa: Sac City, Jefferson, Redfield and Van Meter. It also
-displays experimental concentration estimates along selected river sections.
-
-Use the ArcGIS Pro toolbox to prepare river data, build an online application
-and update its forecasts. The workflow uses saved Random Forest models for
-prediction. It does not train models.
+PURPOSE
+View seven-day nitrate forecasts for Sac City, Jefferson, Redfield and Van Meter,
+Iowa. The application also displays dated station observations and experimental
+river-section estimates. The Python toolbox prepares geography, applies existing
+fitted models and publishes an ArcGIS Online application. It does not train models.
+Optional Windows scheduling runs the same update workflow each morning.
 
 VIEW THE APPLICATION
-
 https://experience.arcgis.com/experience/ca63230c22de4460b5dff184eb8193f6
 
-Open the link in your browser. Viewing the public application requires no
-ArcGIS sign-in or local software installation.
+Public viewing requires no ArcGIS sign-in. Select a station or section, then choose
+H1-H7 or Latest measured nitrate. Read the dates, method and supporting stations.
+Use the seven-day table and chart to compare forecasts. The blue scale covers
+0-20 mg/L as N. Grey means unavailable, not zero. Latest measured nitrate means
+the latest observations published by the update workflow. Opening the website
+or selecting this view does not request new USGS data.
 
-Select a station or river section, then choose H1-H7 or Latest measured nitrate.
-Read the concentration, date, method and supporting stations in the details
-panel. Use the chart and table to examine the seven-day forecast series.
-Scroll within the View menu if H7 is below the visible options.
+PROJECT FILES: 19
+RaccoonOnline.pyt             Toolbox with Prepare, Build and Update tools.
+src/forecast.py               Observation handling, predictors and model prediction.
+src/prepare_data.py           River retrieval, spatial checks and upload features.
+src/publish_online.py         Workflow coordination and online publication.
+src/daily_update.py           Scheduled runner, validation, logging and recovery.
+src/run_daily_update.cmd      Licensed Pro environment launcher.
+src/register_daily_task.ps1   Local configuration and daily task registration.
+settings.json                Packaged dates, hashes, interpreter and hosting settings.
+requirements.txt             Packages for the separate prediction environment.
+config/service_schema.json   Hosted layer/table definitions.
+config/webmap_template.json  Layer styling, labels and popups.
+config/app_template.json     Experience Builder interface configuration.
+data/models.joblib           28 fitted models used only for prediction.
+data/observations.csv        Fixed daily observation inputs.
+data/stations.geojson        Station locations and identifiers.
+data/river_network.geojson   River-network context and spatial checks.
+data/river_sections.geojson  Display sections and estimation methods.
+README.txt                   Setup, operation and interpretation.
+AI_ASSISTANCE.txt            AI-use documentation.
 
-The blue scale covers 0-20 mg/L as N. Grey indicates an unavailable value.
-Opening or refreshing the browser does not generate new forecasts. Check the
-displayed dates to identify the observation and forecast periods.
+The scheduling scripts belong to the source package. Each computer generates
+its own output/daily_update_config.json during setup. Generated configuration,
+logs, deployment outputs, environments and backups are not submission inputs.
+Keep operational outputs in the active working folder after deployment.
 
-REQUIREMENTS FOR RUNNING THE TOOLBOX
+REQUIREMENTS
+Use Windows with licensed ArcGIS Pro and an ArcGIS Online organizational account.
+The base workflow uses Pro 3.6.1, Python 3.13.7 and ArcGIS API for Python 2.4.2.
+Prediction runs in a separate Python 3.13 environment with requirements.txt,
+including scikit-learn 1.8.0. Keep this environment separate from Pro's environment.
+The account needs content-creation and hosted-layer publication privileges.
+River preparation also needs access to Esri hydrology services and analysis.
+Internet access and the organization's hosting/analysis allowances are required.
+Scheduling uses Windows PowerShell and Task Scheduler. Do not change persistent
+security policies or put passwords/tokens in scripts or configuration.
 
-Use Windows, licensed ArcGIS Pro and an ArcGIS Online organizational account.
-The account needs permission to create content and publish hosted feature
-layers. River preparation also requires access to the organizational hydrology
-service and its analysis privileges.
+INITIAL SETUP AND REPRODUCTION
+1. Extract the project to a writable local folder. Keep src, config and data
+   beside RaccoonOnline.pyt. Keep all runtime files downloaded when using a
+   OneDrive or Google Drive folder. Do not execute files from inside the ZIP.
 
-Use a separate Python environment for prediction. The software versions used
-for this workflow are:
-
-ArcGIS Pro 3.6.1, with Python 3.13.7 and ArcGIS API for Python 2.4.2.
-Prediction environment: Python 3.13.9 with scikit-learn 1.8.0.
-
-Install the prediction packages from requirements.txt. Keep this environment
-separate from Pro's Python environment. ArcPy runs through ArcGIS Pro.
-
-Internet access is required for service requests, publication and online viewing.
-Hosted storage and analysis remain subject to your organization's service terms.
-
-PROJECT FILES
-
-RaccoonOnline.pyt             Toolbox containing the three workflow tools.
-src/forecast.py              Observation preparation and model prediction.
-src/prepare_data.py          River preparation, spatial checks and estimates.
-src/publish_online.py        Workflow coordination and online publication.
-settings.json               Interpreter, date, model and hosting settings.
-requirements.txt            Prediction environment package versions.
-config/service_schema.json  Hosted layer and table definitions.
-config/webmap_template.json Map layers, symbols, labels and popups.
-config/app_template.json    Experience Builder layout and widget settings.
-data/models.joblib          Saved models required for prediction.
-data/observations.csv       Fixed daily observation inputs.
-data/stations.geojson       Monitoring station locations and identifiers.
-data/river_network.geojson  River network used for context and spatial checks.
-data/river_sections.geojson Display sections and their estimation rules.
-AI_ASSISTANCE.txt           Separate description of AI assistance.
-README.txt                  Setup and operating instructions.
-
-INSTALLATION
-
-1. Download and extract the project to a writable folder. Keep the data, config
-   and src folders beside RaccoonOnline.pyt. Keep models.joblib in data.
-
-2. Install Python 3.13 if needed. Open a Windows command prompt in the extracted
-   project folder and run:
+2. Create a separate prediction environment, or reuse a compatible one. From
+   the project folder, the following commands create an environment beside it:
 
    py -3.13 -m venv ..\raccoon_inference
    ..\raccoon_inference\Scripts\python.exe -m pip install -r requirements.txt
 
-   These commands create the prediction environment beside the project folder.
-   An existing environment with the required package versions is also suitable.
+3. Open ArcGIS Pro and sign into your intended organization. Add a folder
+   connection to the project and open RaccoonOnline.pyt. Select the prediction
+   environment's Scripts\python.exe in the Build/Update tool parameters, or set
+   inference_python in settings.json. Browser sign-in does not authenticate
+   the local GIS('pro') process.
 
-3. Open ArcGIS Pro and sign into the intended ArcGIS Online organization. Keep
-   Pro open and signed in while running the workflow.
+4. Run Prepare river data to rebuild geography, when needed. It retrieves
+   USGS NLDI/NHDPlusV2 routes and an Esri downstream trace, then checks the
+   network and writes a matching pair under output/river_data. Build/Update use
+   this pair if present, otherwise the supplied pair. Mismatched generated
+   files are rejected. Do not rebuild geography for each daily forecast.
 
-4. Add a folder connection to the extracted project in Pro's Catalog pane.
-   Open RaccoonOnline.pyt to access its tools. No supplied APRX is required.
+5. Run Build online application. On a fresh project it predicts from the fixed
+   observations and creates a private service, web map and application. It saves
+   output/deployment.json. Retain this journal and the working outputs.
+   A fresh extraction without the journal creates a separate application.
+   To maintain the existing public submission, use its original working folder
+   with the journal for app ca63230c22de4460b5dff184eb8193f6. Do not copy another
+   owner's journal to a different account or delete a journal to retry.
 
-5. For Build and Update, select raccoon_inference\Scripts\python.exe as the
-   Saved-model Python interpreter. Alternatively, enter its full local path in
-   the inference_python field in settings.json.
+6. Open the returned application URL. To allow public viewing, share your new
+   application, web map and required hosted datasets with Everyone. Existing
+   deployments retain their sharing settings during updates. Public service
+   access remains Query-only. The optional daily runner requires these three
+   items to be public before setup/probing succeeds.
 
-RUN THE TOOLS
+7. Run Update online forecasts to download the latest complete prior Central
+   calendar day's 31-day observation window, predict and publish new records.
+   The same application URL remains in use. Reload its page after publication.
 
-Prepare river data
+CONFIGURE DAILY WINDOWS UPDATES
+Perform setup from the project folder in Windows PowerShell under the intended
+Windows owner account. Complete the deployment steps above first. The computer's
+Windows time zone must be Central Standard Time, including its daylight saving
+rules. Setup does not change the time zone, license or security policy.
 
-Run this tool to rebuild the spatial inputs from USGS NLDI/NHDPlusV2 routes and
-Esri Trace Downstream. It writes a matching network and display-section pair
-under output/river_data and preserves the supplied files in data.
+Supply your actual prediction interpreter path. This example assumes the sibling
+environment created above:
 
-Build and Update use the generated pair when present. Otherwise they use the
-supplied river files. An incomplete or mismatched generated pair is rejected.
-Rebuild the river data when updating the geography, rather than for each daily
-forecast update. Review changes if the remote source data have changed.
+   .\src\register_daily_task.ps1 -InferencePython "..\raccoon_inference\Scripts\python.exe" -ConfigureOnly
 
-Build online application
+ConfigureOnly writes local paths and expected item IDs to
+output/daily_update_config.json. It does not register or execute a task.
+Setup discovers the default per-user or all-users Pro installation. For a custom
+installation or a cloned Pro Python environment, supply these optional arguments:
 
-Select the prediction interpreter and run the tool. On a fresh extraction,
-Build uses data/observations.csv to generate station forecasts. It checks the
-spatial features and creates a private hosted Feature Service, Web Map and
-Experience Builder application. The service contains seven feature layers and
-one table. Configuration templates supply the map and application settings.
+   -ProInstallPath "D:\ArcGIS\Pro"
+   -ProPython "D:\ProEnvironments\my_pro_clone\python.exe"
 
-Open the application URL returned by the tool. Keep output/deployment.json,
-which records the service, map and application identifiers.
+Use paths belonging to this computer. These are examples, not required locations.
+Move the project or Python environments only after reviewing and reconfiguring
+paths. Setup rejects a deployment journal which disagrees with existing local
+configuration. Review that disagreement rather than suppressing the check.
 
-When output/forecasts.json already exists, Build reuses it. Use Update to
-retrieve new observations. Re-running Build with a valid deployment journal
-reuses the recorded deployment.
+Check the license, model bundle, prediction environment and public deployment:
 
-A fresh extraction without a deployment journal creates a separate application.
-To maintain the existing public application, use its working folder with its
-deployment journal and outputs intact. Do not delete the journal to retry a run.
+   .\src\run_daily_update.cmd --probe-only
 
-Update online forecasts
+Generate and publish one update manually, then inspect the application dates:
 
-Run this tool in the same deployment folder and select the prediction
-interpreter. Update retrieves the latest complete prior Central calendar day's
-31-day observation window, generates forecasts and updates the existing online
-application. The application URL stays the same.
+   .\src\run_daily_update.cmd --force
 
-Reload the application and reselect a feature after updating. Run Update
-whenever fresh forecasts are needed. The toolbox does not schedule its own runs.
+Register the task only after those checks succeed:
 
-SHARING AND HOSTING
+   .\src\register_daily_task.ps1
 
-New deployments begin private. To provide public viewing, share the application,
-its Web Map and the required hosted datasets with Everyone in ArcGIS Online.
-Existing deployments retain their selected sharing settings during updates.
-Public viewing does not give viewers permission to run the toolbox or edit data.
+Registration probes again before replacing a task. It preserves the previous
+configuration and task XML under output/task_setup/before. Required export
+folders are created automatically. Use -TaskName to distinguish an authorised
+test task. A copied folder with the same journal still targets the same online
+application. Never publish from these copies concurrently; coordinate the lock
+and carry forward the verified active journal and forecast snapshot afterward.
+An existing task pointing to another launcher is rejected.
 
-The workflow maintains Query-only service access and checks uploaded records
-before switching the map to the new forecast batch. It retains the current and
-previous completed batches. The configured storage limit is 25,000,000 bytes.
-If storage reporting is delayed, follow the tool's message before retrying.
+If PowerShell policy blocks script files, follow your institution's approved
+procedure. For this computer, the owner authorised a temporary process-only
+RemoteSigned session solely for this reviewed setup script. Where explicitly
+authorised, invoke setup with the required arguments in that temporary process:
 
-GENERATED OUTPUTS
+   powershell.exe -NoLogo -NoProfile -ExecutionPolicy RemoteSigned -File .\src\register_daily_task.ps1
 
-output/forecasts.json       Forecasts, observation inputs and dates.
-output/spatial_data.gdb     Working features and spatial checks.
-output/river_data           Rebuilt river features and source-response cache.
-output/deployment.json      Deployment identifiers and active update information.
+Close the temporary setup session afterward. Do not change CurrentUser,
+LocalMachine or organisational policies, and do not use Bypass or Unrestricted.
+The daily scheduled action does not set an execution policy. ProbeOnly on the
+registration script configures and probes without registering or publishing.
+Normal registration creates a task without an immediate publication.
 
-Keep the deployment journal and working outputs with the deployment folder.
-Do not copy another account's journal into your own deployment.
+The task runs at 07:00 America/Chicago daily. Its offset-free Windows boundary
+follows Central daylight saving time. It requires the owner to remain signed
+into Windows. The revised runner was tested with Pro closed under cached license
+and GIS('pro') authentication on 3 December 2026. Repeat the probe after changing
+accounts or installations. Full signed-out execution and physical
+sleep/wake behavior are not established. Cached ArcGIS access might expire.
+Reopen Pro and sign into the owner organization if authentication/licensing fails.
 
-INTERPRETING THE RESULTS
+The computer needs power and internet. WakeToRun is a request subject to device
+and power settings. The task does not run while the computer is powered off.
+Missed-run handling starts when Windows and the signed-in user context become
+available. It retrieves the latest eligible prior day instead of backfilling
+all missed days. The runner skips before 07:00 Central and after a successful
+update on the same local date unless --force is explicitly supplied.
 
-Forecast concentrations use mg/L as N. USGS parameter 99133 represents nitrate
-plus nitrite as nitrogen. Discharge inputs use parameter 00060 in ft3/s. Both
-parameters use daily-mean statistic 00003. Measurements retain their dates and
-quality flags and appear separately from forecasts.
+Overlapping task starts are ignored. A byte lock also rejects overlapping runner
+processes in the same working folder. Separate copies do not share that lock.
+Do not run toolbox Update simultaneously. A failed task retries twice
+at 15-minute intervals. Each attempt has a 30-minute limit. After retries are
+exhausted, inspect logs and retry manually or wait for the next daily run.
 
-The supplied observation file covers October 25-November 24, 2026. The saved
-model bundle contains 28 models: four stations and seven horizons. Its recorded
-training-target cutoff is August 28, 2026.
+LOGS AND RECOVERY
+Read output/daily_logs/<UTC timestamp>_<run ID>/run.log and status.json.
+Bootstrap logs record launcher startup and exit codes. last_success.json points
+to the latest successful update. Status records include reference, retrieval,
+issuance and target dates, checks and process outcome. Failures return nonzero.
+The runner attempts to restore the preceding map/app filters and local journal
+and forecast files if publication or validation fails. Network failure or abrupt
+termination might prevent recovery, so inspect status instead of assuming success.
 
-H1-H7 refer to calendar days after the forecast reference date. The issuance
-time records when the forecasts were generated. A late run leaves some target
-days underway or elapsed, so read both the reference and target dates.
+Common credential formats are masked in Python log records, including messages
+split across write calls. Filtering is defensive, not a guarantee for every
+possible secret format. Keep passwords and tokens out of configuration and input.
+Activation output is suppressed rather than copied into a raw bootstrap log.
 
-Forecasts become unavailable when required inputs are missing, too old or fail
-the predictor checks. Unavailable values are not zero concentrations.
+The publishing workflow retains current and previous complete forecast cohorts
+and uses a configured 25,000,000-byte storage limit. Service storage reports
+sometimes lag. Keep deployment.json to resume the correct deployment after an
+error. Restart Pro before switching project copies because it caches modules.
 
-River method labels describe how section values are calculated:
+PUBLISHING AND DISPLAY REFRESH
+The daily task updates hosted records and saves new web map/application filters.
+An already-open browser tab retains its loaded cohort filter. A layer refresh
+interval alone does not load the new web map configuration. Reload the application
+page and reselect a station after publication. Automatic switching within an open
+page is a separate interface feature and is not included in these scripts.
 
-M-SJ: Distance-weighted Sac City and Jefferson forecasts at section midpoints.
-M-N:  Jefferson forecasts transferred unchanged along designated North sections.
-M-S:  Redfield forecasts transferred unchanged along designated South sections.
-NONE: Unsupported mixed reaches below the confluence, with no concentration.
+DATA AND INTERPRETATION
+The supplied daily observation CSV covers October 25-November 24, 2026. It is a
+fixed reproduction input, not the latest operational observation file. Live Update
+retrieves newer data. Station identifiers remain eight-character text. Geometry
+uses WGS84, EPSG:4326. Spatial distance checks use UTM 15N, EPSG:32615.
 
-River estimates are experimental. They do not represent validated transport,
-travel-time or flow-weighted mixing calculations. Selecting a section displays
-its stored value rather than recalculating a concentration at the cursor.
-Van Meter station forecasts remain separate from the mixed river reaches.
+Concentrations use mg/L as N. USGS parameter 99133 is nitrate plus nitrite as N.
+Discharge uses parameter 00060 in ft3/s. Both use daily-mean statistic 00003.
+Measurements retain source dates and quality flags and remain separate from
+forecasts. The 28 fitted models use the original 46 predictors. The recorded
+training-target cutoff is August 28, 2026. Training inputs and fitting code are
+outside this GIS project. Model hashes check bundle and payload identity.
 
-DATA SOURCES
+H1-H7 are the seven calendar days after the forecast reference date. Read both
+reference and actual issuance dates. A run issued during H1 does not provide
+seven complete future days. Missing/old inputs or insufficient predictors produce
+unavailable forecasts. Future observations are excluded from issue-time inputs.
 
+River methods:
+M-SJ: Experimental distance-weighted Sac City/Jefferson section-midpoint values.
+M-N: Jefferson forecasts transferred along designated North branch sections.
+M-S: Redfield forecasts transferred along designated South branch sections.
+NONE: Unsupported mixed sections remain unavailable.
+
+River estimates do not establish transport, travel time or flow-weighted mixing.
+Selecting a section displays a stored value, not a new estimate at the cursor.
+Van Meter station predictions remain separate from unsupported mixed sections.
+Unmonitored sections have no measured nitrate. Historical errors are not prediction
+intervals. Model accuracy requires a separate evaluation against matched dates.
+
+SOURCES
 USGS daily observations:
 https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items
-
-USGS NLDI and NHDPlusV2 river networks:
+USGS NLDI/NHDPlusV2 routes:
 https://api.water.usgs.gov/nldi/linked-data
 https://api.water.usgs.gov/docs/nldi
-
 Esri Trace Downstream:
 https://developers.arcgis.com/rest/elevation-analysis/trace-downstream/
+ArcGIS Pro stand-alone Python:
+https://pro.arcgis.com/en/pro-app/3.6/arcpy/get-started/using-conda-with-arcgis-pro.htm
+Windows Task Scheduler registration:
+https://learn.microsoft.com/en-us/powershell/module/scheduledtasks/register-scheduledtask
 
-The Esri trace supplies the Sac City-Jefferson display geometry. Other branches
-use NHDPlus paths. Station and upload geometry use WGS84, EPSG:4326. Spatial
-distance checks use UTM zone 15N, EPSG:32615. Retain USGS and Esri attribution
-and follow the applicable source reuse terms. No additional license for the
-saved models or source data is granted by this README.
-
-TROUBLESHOOTING
-
-Interpreter error: select the prediction environment's python.exe and install
-the versions in requirements.txt. Keep Pro's Python environment separate.
-
-Sign-in or publishing error: check the active Pro organization, account
-privileges and internet connection, then read the geoprocessing messages.
-
-Interrupted run: retain output/deployment.json, resolve the reported problem
-and rerun Build to resume. Restart Pro before switching between project copies
-because it caches imported Python modules.
-
-Layout edits: update the corresponding config template as well as the online
-layout. Build and Update reapply the templates.
+Retain USGS and Esri attribution and follow source reuse terms. Saved models
+originate from the author's separate model-development work. This project grants
+no additional model or source-data license.
 
 REPOSITORY AND CONTACT
-
 https://github.com/ralphdanq/raccoon-river-nitrate-mapper
 Ralph Danquah-Acquah | danquahr@iastate.edu
+
+
