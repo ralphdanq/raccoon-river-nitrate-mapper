@@ -1,0 +1,1143 @@
+{
+  "version": "2.30",
+  "authoringApp": "Raccoon course workflow",
+  "operationalLayers": [
+    {
+      "id": "network_context",
+      "title": "network context",
+      "url": "FEATURE_SERVICE_URL/5",
+      "layerType": "ArcGISFeatureLayer",
+      "visibility": true,
+      "layerDefinition": {
+        "drawingInfo": {
+          "renderer": {
+            "type": "simple",
+            "symbol": {
+              "type": "esriSLS",
+              "style": "esriSLSSolid",
+              "width": 1,
+              "color": [
+                165,
+                185,
+                190,
+                180
+              ]
+            }
+          }
+        }
+      },
+      "showLegend": false,
+      "disablePopup": true
+    },
+    {
+      "id": "river_forecasts",
+      "title": "river forecasts",
+      "url": "FEATURE_SERVICE_URL/3",
+      "layerType": "ArcGISFeatureLayer",
+      "visibility": true,
+      "layerDefinition": {
+        "drawingInfo": {
+          "renderer": {
+            "type": "uniqueValue",
+            "label": "Nitrate concentration (mg/L as N)",
+            "visualVariables": [
+              {
+                "type": "colorInfo",
+                "field": "concentration",
+                "legendOptions": {
+                  "title": "mg/L as N (fixed 0-20; endpoints saturate)",
+                  "showLegend": false
+                },
+                "stops": [
+                  {
+                    "value": 0,
+                    "color": [
+                      225,
+                      243,
+                      248,
+                      255
+                    ],
+                    "label": "0"
+                  },
+                  {
+                    "value": 10,
+                    "color": [
+                      70,
+                      155,
+                      194,
+                      255
+                    ],
+                    "label": "10"
+                  },
+                  {
+                    "value": 20,
+                    "color": [
+                      8,
+                      60,
+                      105,
+                      255
+                    ],
+                    "label": "20"
+                  }
+                ]
+              }
+            ],
+            "field1": "method_id",
+            "defaultSymbol": {
+              "type": "esriSLS",
+              "style": "esriSLSDash",
+              "width": 3,
+              "color": [
+                155,
+                165,
+                171,
+                255
+              ]
+            },
+            "defaultLabel": "Unavailable / no estimate",
+            "uniqueValueInfos": [
+              {
+                "value": "M-SJ",
+                "label": "Experimental interpolation (midpoint)",
+                "symbol": {
+                  "type": "esriSLS",
+                  "style": "esriSLSDash",
+                  "width": 3,
+                  "color": [
+                    155,
+                    165,
+                    171,
+                    255
+                  ]
+                }
+              },
+              {
+                "value": "M-N",
+                "label": "Constant Jefferson transfer (midpoint)",
+                "symbol": {
+                  "type": "esriSLS",
+                  "style": "esriSLSDot",
+                  "width": 3,
+                  "color": [
+                    155,
+                    165,
+                    171,
+                    255
+                  ]
+                }
+              },
+              {
+                "value": "M-S",
+                "label": "Constant Redfield transfer (midpoint)",
+                "symbol": {
+                  "type": "esriSLS",
+                  "style": "esriSLSDashDot",
+                  "width": 3,
+                  "color": [
+                    155,
+                    165,
+                    171,
+                    255
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "definitionExpression": "display_cohort_id = '79945ed5c15e8384a8501c42c2a8bed80dd8a2d1cd7ab13698643e9ccdd1a2b6'"
+      },
+      "disablePopup": true
+    },
+    {
+      "id": "station_forecasts",
+      "title": "station forecasts",
+      "url": "FEATURE_SERVICE_URL/2",
+      "layerType": "ArcGISFeatureLayer",
+      "visibility": true,
+      "layerDefinition": {
+        "drawingInfo": {
+          "renderer": {
+            "type": "simple",
+            "symbol": {
+              "type": "esriSMS",
+              "style": "esriSMSCircle",
+              "size": 9,
+              "outline": {
+                "color": [
+                  20,
+                  55,
+                  65,
+                  255
+                ],
+                "width": 1
+              },
+              "color": [
+                155,
+                165,
+                171,
+                255
+              ]
+            },
+            "label": "Nitrate concentration (mg/L as N)",
+            "visualVariables": [
+              {
+                "type": "colorInfo",
+                "field": "concentration",
+                "legendOptions": {
+                  "title": "mg/L as N (fixed 0-20; endpoints saturate)"
+                },
+                "stops": [
+                  {
+                    "value": 0,
+                    "color": [
+                      225,
+                      243,
+                      248,
+                      255
+                    ],
+                    "label": "0"
+                  },
+                  {
+                    "value": 10,
+                    "color": [
+                      70,
+                      155,
+                      194,
+                      255
+                    ],
+                    "label": "10"
+                  },
+                  {
+                    "value": 20,
+                    "color": [
+                      8,
+                      60,
+                      105,
+                      255
+                    ],
+                    "label": "20"
+                  }
+                ]
+              }
+            ]
+          },
+          "labelingInfo": [
+            {
+              "labelPlacement": "esriServerPointLabelPlacementAboveRight",
+              "labelExpressionInfo": {
+                "expression": "$feature.name + ' ' + IIf(IsEmpty($feature.concentration), 'Unavailable', Text($feature.concentration, '#,##0.00') + IIf($feature.concentration > 20, ' (>20)', IIf($feature.concentration < 0, ' (<0)', '')))"
+              },
+              "symbol": {
+                "type": "esriTS",
+                "color": [
+                  15,
+                  50,
+                  65,
+                  255
+                ],
+                "haloColor": [
+                  255,
+                  255,
+                  255,
+                  255
+                ],
+                "haloSize": 1.5,
+                "font": {
+                  "family": "Arial",
+                  "size": 10
+                }
+              },
+              "minScale": 0,
+              "maxScale": 0,
+              "where": "feature_id = '05482300'"
+            },
+            {
+              "labelPlacement": "esriServerPointLabelPlacementAboveRight",
+              "labelExpressionInfo": {
+                "expression": "$feature.name + ' ' + IIf(IsEmpty($feature.concentration), 'Unavailable', Text($feature.concentration, '#,##0.00') + IIf($feature.concentration > 20, ' (>20)', IIf($feature.concentration < 0, ' (<0)', '')))"
+              },
+              "symbol": {
+                "type": "esriTS",
+                "color": [
+                  15,
+                  50,
+                  65,
+                  255
+                ],
+                "haloColor": [
+                  255,
+                  255,
+                  255,
+                  255
+                ],
+                "haloSize": 1.5,
+                "font": {
+                  "family": "Arial",
+                  "size": 10
+                }
+              },
+              "minScale": 0,
+              "maxScale": 0,
+              "where": "feature_id = '05482500'"
+            },
+            {
+              "labelPlacement": "esriServerPointLabelPlacementAboveLeft",
+              "labelExpressionInfo": {
+                "expression": "$feature.name + ' ' + IIf(IsEmpty($feature.concentration), 'Unavailable', Text($feature.concentration, '#,##0.00') + IIf($feature.concentration > 20, ' (>20)', IIf($feature.concentration < 0, ' (<0)', '')))"
+              },
+              "symbol": {
+                "type": "esriTS",
+                "color": [
+                  15,
+                  50,
+                  65,
+                  255
+                ],
+                "haloColor": [
+                  255,
+                  255,
+                  255,
+                  255
+                ],
+                "haloSize": 1.5,
+                "font": {
+                  "family": "Arial",
+                  "size": 10
+                }
+              },
+              "minScale": 0,
+              "maxScale": 0,
+              "where": "feature_id = '05484000'"
+            },
+            {
+              "labelPlacement": "esriServerPointLabelPlacementBelowLeft",
+              "labelExpressionInfo": {
+                "expression": "$feature.name + ' ' + IIf(IsEmpty($feature.concentration), 'Unavailable', Text($feature.concentration, '#,##0.00') + IIf($feature.concentration > 20, ' (>20)', IIf($feature.concentration < 0, ' (<0)', '')))"
+              },
+              "symbol": {
+                "type": "esriTS",
+                "color": [
+                  15,
+                  50,
+                  65,
+                  255
+                ],
+                "haloColor": [
+                  255,
+                  255,
+                  255,
+                  255
+                ],
+                "haloSize": 1.5,
+                "font": {
+                  "family": "Arial",
+                  "size": 10
+                }
+              },
+              "minScale": 0,
+              "maxScale": 0,
+              "where": "feature_id = '05484500'"
+            }
+          ]
+        },
+        "definitionExpression": "display_cohort_id = '79945ed5c15e8384a8501c42c2a8bed80dd8a2d1cd7ab13698643e9ccdd1a2b6'"
+      },
+      "showLabels": true,
+      "disablePopup": true
+    },
+    {
+      "id": "observations",
+      "title": "observations",
+      "url": "FEATURE_SERVICE_URL/4",
+      "layerType": "ArcGISFeatureLayer",
+      "visibility": true,
+      "layerDefinition": {
+        "drawingInfo": {
+          "renderer": {
+            "type": "simple",
+            "symbol": {
+              "type": "esriSMS",
+              "style": "esriSMSSquare",
+              "size": 10,
+              "outline": {
+                "color": [
+                  20,
+                  55,
+                  65,
+                  255
+                ],
+                "width": 1
+              },
+              "color": [
+                155,
+                165,
+                171,
+                255
+              ]
+            },
+            "label": "Nitrate concentration (mg/L as N)",
+            "visualVariables": [
+              {
+                "type": "colorInfo",
+                "field": "concentration",
+                "legendOptions": {
+                  "title": "mg/L as N (fixed 0-20; endpoints saturate)"
+                },
+                "stops": [
+                  {
+                    "value": 0,
+                    "color": [
+                      225,
+                      243,
+                      248,
+                      255
+                    ],
+                    "label": "0"
+                  },
+                  {
+                    "value": 10,
+                    "color": [
+                      70,
+                      155,
+                      194,
+                      255
+                    ],
+                    "label": "10"
+                  },
+                  {
+                    "value": 20,
+                    "color": [
+                      8,
+                      60,
+                      105,
+                      255
+                    ],
+                    "label": "20"
+                  }
+                ]
+              }
+            ]
+          },
+          "labelingInfo": [
+            {
+              "labelPlacement": "esriServerPointLabelPlacementAboveRight",
+              "labelExpressionInfo": {
+                "expression": "$feature.name + ' ' + IIf(IsEmpty($feature.concentration), 'Unavailable', Text($feature.concentration, '#,##0.00') + IIf($feature.concentration > 20, ' (>20)', IIf($feature.concentration < 0, ' (<0)', '')))"
+              },
+              "symbol": {
+                "type": "esriTS",
+                "color": [
+                  15,
+                  50,
+                  65,
+                  255
+                ],
+                "haloColor": [
+                  255,
+                  255,
+                  255,
+                  255
+                ],
+                "haloSize": 1.5,
+                "font": {
+                  "family": "Arial",
+                  "size": 10
+                }
+              },
+              "minScale": 0,
+              "maxScale": 0,
+              "where": "feature_id = '05482300'"
+            },
+            {
+              "labelPlacement": "esriServerPointLabelPlacementAboveRight",
+              "labelExpressionInfo": {
+                "expression": "$feature.name + ' ' + IIf(IsEmpty($feature.concentration), 'Unavailable', Text($feature.concentration, '#,##0.00') + IIf($feature.concentration > 20, ' (>20)', IIf($feature.concentration < 0, ' (<0)', '')))"
+              },
+              "symbol": {
+                "type": "esriTS",
+                "color": [
+                  15,
+                  50,
+                  65,
+                  255
+                ],
+                "haloColor": [
+                  255,
+                  255,
+                  255,
+                  255
+                ],
+                "haloSize": 1.5,
+                "font": {
+                  "family": "Arial",
+                  "size": 10
+                }
+              },
+              "minScale": 0,
+              "maxScale": 0,
+              "where": "feature_id = '05482500'"
+            },
+            {
+              "labelPlacement": "esriServerPointLabelPlacementAboveLeft",
+              "labelExpressionInfo": {
+                "expression": "$feature.name + ' ' + IIf(IsEmpty($feature.concentration), 'Unavailable', Text($feature.concentration, '#,##0.00') + IIf($feature.concentration > 20, ' (>20)', IIf($feature.concentration < 0, ' (<0)', '')))"
+              },
+              "symbol": {
+                "type": "esriTS",
+                "color": [
+                  15,
+                  50,
+                  65,
+                  255
+                ],
+                "haloColor": [
+                  255,
+                  255,
+                  255,
+                  255
+                ],
+                "haloSize": 1.5,
+                "font": {
+                  "family": "Arial",
+                  "size": 10
+                }
+              },
+              "minScale": 0,
+              "maxScale": 0,
+              "where": "feature_id = '05484000'"
+            },
+            {
+              "labelPlacement": "esriServerPointLabelPlacementBelowLeft",
+              "labelExpressionInfo": {
+                "expression": "$feature.name + ' ' + IIf(IsEmpty($feature.concentration), 'Unavailable', Text($feature.concentration, '#,##0.00') + IIf($feature.concentration > 20, ' (>20)', IIf($feature.concentration < 0, ' (<0)', '')))"
+              },
+              "symbol": {
+                "type": "esriTS",
+                "color": [
+                  15,
+                  50,
+                  65,
+                  255
+                ],
+                "haloColor": [
+                  255,
+                  255,
+                  255,
+                  255
+                ],
+                "haloSize": 1.5,
+                "font": {
+                  "family": "Arial",
+                  "size": 10
+                }
+              },
+              "minScale": 0,
+              "maxScale": 0,
+              "where": "feature_id = '05484500'"
+            }
+          ]
+        },
+        "definitionExpression": "observation_snapshot_id = '6457e53f6c7b8e50f25bab03ba3dbaa8b16765718221e0c9440029e059a69815'"
+      },
+      "showLegend": false,
+      "disablePopup": true
+    },
+    {
+      "id": "selection_markers",
+      "title": "selection markers",
+      "url": "FEATURE_SERVICE_URL/6",
+      "layerType": "ArcGISFeatureLayer",
+      "visibility": true,
+      "layerDefinition": {
+        "drawingInfo": {
+          "renderer": {
+            "type": "simple",
+            "symbol": {
+              "type": "esriSMS",
+              "style": "esriSMSDiamond",
+              "size": 12,
+              "color": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "outline": {
+                "color": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "width": 0
+              }
+            }
+          }
+        },
+        "definitionExpression": "display_cohort_id = '79945ed5c15e8384a8501c42c2a8bed80dd8a2d1cd7ab13698643e9ccdd1a2b6'"
+      },
+      "showLegend": false,
+      "disablePopup": true
+    },
+    {
+      "id": "river_locations",
+      "title": "river locations",
+      "url": "FEATURE_SERVICE_URL/1",
+      "layerType": "ArcGISFeatureLayer",
+      "visibility": true,
+      "layerDefinition": {
+        "drawingInfo": {
+          "renderer": {
+            "type": "simple",
+            "symbol": {
+              "type": "esriSLS",
+              "style": "esriSLSSolid",
+              "width": 7,
+              "color": [
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          }
+        },
+        "definitionExpression": "display_cohort_id = '79945ed5c15e8384a8501c42c2a8bed80dd8a2d1cd7ab13698643e9ccdd1a2b6'"
+      },
+      "showLegend": false,
+      "disablePopup": false,
+      "popupInfo": {
+        "title": "{name}",
+        "fieldInfos": [
+          {
+            "fieldName": "name",
+            "label": "name",
+            "visible": true
+          },
+          {
+            "fieldName": "units",
+            "label": "units",
+            "visible": true
+          },
+          {
+            "fieldName": "forecast_reference_date",
+            "label": "forecast reference date",
+            "visible": true
+          },
+          {
+            "fieldName": "method",
+            "label": "method",
+            "visible": true
+          },
+          {
+            "fieldName": "supporting_stations",
+            "label": "supporting stations",
+            "visible": true
+          },
+          {
+            "fieldName": "validation_status",
+            "label": "validation status",
+            "visible": true
+          },
+          {
+            "fieldName": "value_location",
+            "label": "value location",
+            "visible": true
+          },
+          {
+            "fieldName": "forecast_h1",
+            "label": "H1 (Nov 23)",
+            "visible": false,
+            "format": {
+              "places": 2,
+              "digitSeparator": false
+            }
+          },
+          {
+            "fieldName": "forecast_h2",
+            "label": "H2 (Nov 24)",
+            "visible": false,
+            "format": {
+              "places": 2,
+              "digitSeparator": false
+            }
+          },
+          {
+            "fieldName": "forecast_h3",
+            "label": "H3 (Nov 25)",
+            "visible": false,
+            "format": {
+              "places": 2,
+              "digitSeparator": false
+            }
+          },
+          {
+            "fieldName": "forecast_h4",
+            "label": "H4 (Nov 26)",
+            "visible": false,
+            "format": {
+              "places": 2,
+              "digitSeparator": false
+            }
+          },
+          {
+            "fieldName": "forecast_h5",
+            "label": "H5 (Nov 27)",
+            "visible": false,
+            "format": {
+              "places": 2,
+              "digitSeparator": false
+            }
+          },
+          {
+            "fieldName": "forecast_h6",
+            "label": "H6 (Nov 28)",
+            "visible": false,
+            "format": {
+              "places": 2,
+              "digitSeparator": false
+            }
+          },
+          {
+            "fieldName": "forecast_h7",
+            "label": "H7 (Nov 29)",
+            "visible": false,
+            "format": {
+              "places": 2,
+              "digitSeparator": false
+            }
+          }
+        ],
+        "description": "<b>{name}</b><p>Selected location. The forecast panel updates with H1-H7. This popup contains the full seven-day series.</p><details><summary>Source and validation details</summary><p>Reference date: {forecast_reference_date}<br />Issued UTC: {issued_at}<br />Method: {method}<br />Support: {supporting_stations}<br />Validation: {validation_status}<br />Geometry: {geometry_source}<br />Value location: {value_location}<br />Input status: {input_status}<br />Observation age: {observation_age_days} days<br />RF reference, where applicable: {reference} mg/L as N on {model_reference_date}<br />Model SHA-256: {model_sha256}<br />Issuance: {issuance_id}</p><p>River estimates are unvalidated. Section values refer to stored midpoints, not the exact clicked position. Mixed downstream reaches remain unavailable. No travel time or concentration mixing is inferred.</p></details>",
+        "mediaInfos": [
+          {
+            "type": "linechart",
+            "title": "Seven-day forecast (mg/L as N)",
+            "caption": "H1-H7 left to right. Days after reference; not full 24-hour issuance leads.",
+            "value": {
+              "fields": [
+                "forecast_h1",
+                "forecast_h2",
+                "forecast_h3",
+                "forecast_h4",
+                "forecast_h5",
+                "forecast_h6",
+                "forecast_h7"
+              ],
+              "normalizeField": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "station_locations",
+      "title": "station locations",
+      "url": "FEATURE_SERVICE_URL/0",
+      "layerType": "ArcGISFeatureLayer",
+      "visibility": true,
+      "layerDefinition": {
+        "drawingInfo": {
+          "renderer": {
+            "type": "simple",
+            "symbol": {
+              "type": "esriSMS",
+              "style": "esriSMSCircle",
+              "size": 12,
+              "color": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "outline": {
+                "color": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "width": 0
+              }
+            }
+          }
+        },
+        "definitionExpression": "display_cohort_id = '79945ed5c15e8384a8501c42c2a8bed80dd8a2d1cd7ab13698643e9ccdd1a2b6'"
+      },
+      "showLegend": false,
+      "disablePopup": false,
+      "popupInfo": {
+        "title": "{name}",
+        "fieldInfos": [
+          {
+            "fieldName": "name",
+            "label": "name",
+            "visible": true
+          },
+          {
+            "fieldName": "units",
+            "label": "units",
+            "visible": true
+          },
+          {
+            "fieldName": "forecast_reference_date",
+            "label": "forecast reference date",
+            "visible": true
+          },
+          {
+            "fieldName": "method",
+            "label": "method",
+            "visible": true
+          },
+          {
+            "fieldName": "supporting_stations",
+            "label": "supporting stations",
+            "visible": true
+          },
+          {
+            "fieldName": "validation_status",
+            "label": "validation status",
+            "visible": true
+          },
+          {
+            "fieldName": "value_location",
+            "label": "value location",
+            "visible": true
+          },
+          {
+            "fieldName": "forecast_h1",
+            "label": "H1 (Nov 23)",
+            "visible": false,
+            "format": {
+              "places": 2,
+              "digitSeparator": false
+            }
+          },
+          {
+            "fieldName": "forecast_h2",
+            "label": "H2 (Nov 24)",
+            "visible": false,
+            "format": {
+              "places": 2,
+              "digitSeparator": false
+            }
+          },
+          {
+            "fieldName": "forecast_h3",
+            "label": "H3 (Nov 25)",
+            "visible": false,
+            "format": {
+              "places": 2,
+              "digitSeparator": false
+            }
+          },
+          {
+            "fieldName": "forecast_h4",
+            "label": "H4 (Nov 26)",
+            "visible": false,
+            "format": {
+              "places": 2,
+              "digitSeparator": false
+            }
+          },
+          {
+            "fieldName": "forecast_h5",
+            "label": "H5 (Nov 27)",
+            "visible": false,
+            "format": {
+              "places": 2,
+              "digitSeparator": false
+            }
+          },
+          {
+            "fieldName": "forecast_h6",
+            "label": "H6 (Nov 28)",
+            "visible": false,
+            "format": {
+              "places": 2,
+              "digitSeparator": false
+            }
+          },
+          {
+            "fieldName": "forecast_h7",
+            "label": "H7 (Nov 29)",
+            "visible": false,
+            "format": {
+              "places": 2,
+              "digitSeparator": false
+            }
+          }
+        ],
+        "description": "<b>{name}</b><p>Selected location. The forecast panel updates with H1-H7. This popup contains the full seven-day series.</p><details><summary>Source and validation details</summary><p>Reference date: {forecast_reference_date}<br />Issued UTC: {issued_at}<br />Method: {method}<br />Support: {supporting_stations}<br />Validation: {validation_status}<br />Geometry: {geometry_source}<br />Value location: {value_location}<br />Input status: {input_status}<br />Observation age: {observation_age_days} days<br />RF reference, where applicable: {reference} mg/L as N on {model_reference_date}<br />Model SHA-256: {model_sha256}<br />Issuance: {issuance_id}</p><p>River estimates are unvalidated. Section values refer to stored midpoints, not the exact clicked position. Mixed downstream reaches remain unavailable. No travel time or concentration mixing is inferred.</p></details>",
+        "mediaInfos": [
+          {
+            "type": "linechart",
+            "title": "Seven-day forecast (mg/L as N)",
+            "caption": "H1-H7 left to right. Days after reference; not full 24-hour issuance leads.",
+            "value": {
+              "fields": [
+                "forecast_h1",
+                "forecast_h2",
+                "forecast_h3",
+                "forecast_h4",
+                "forecast_h5",
+                "forecast_h6",
+                "forecast_h7"
+              ],
+              "normalizeField": null
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "tables": [
+    {
+      "id": "seven_day_series",
+      "url": "FEATURE_SERVICE_URL/7",
+      "title": "Location forecast details",
+      "popupInfo": {
+        "title": "{name}",
+        "fieldInfos": [
+          {
+            "fieldName": "name",
+            "label": "name",
+            "visible": true
+          },
+          {
+            "fieldName": "concentration",
+            "label": "concentration",
+            "visible": true
+          },
+          {
+            "fieldName": "units",
+            "label": "units",
+            "visible": true
+          },
+          {
+            "fieldName": "target_date",
+            "label": "target date",
+            "visible": true
+          },
+          {
+            "fieldName": "forecast_reference_date",
+            "label": "forecast reference date",
+            "visible": true
+          },
+          {
+            "fieldName": "method",
+            "label": "method",
+            "visible": true
+          },
+          {
+            "fieldName": "supporting_stations",
+            "label": "supporting stations",
+            "visible": true
+          },
+          {
+            "fieldName": "validation_status",
+            "label": "validation status",
+            "visible": true
+          },
+          {
+            "fieldName": "value_location",
+            "label": "value location",
+            "visible": true
+          },
+          {
+            "fieldName": "forecast_h1",
+            "label": "H1 | 2026-11-25",
+            "visible": false,
+            "format": {
+              "places": 2,
+              "digitSeparator": true
+            }
+          },
+          {
+            "fieldName": "forecast_h2",
+            "label": "H2 | 2026-11-26",
+            "visible": false,
+            "format": {
+              "places": 2,
+              "digitSeparator": true
+            }
+          },
+          {
+            "fieldName": "forecast_h3",
+            "label": "H3 | 2026-11-27",
+            "visible": false,
+            "format": {
+              "places": 2,
+              "digitSeparator": true
+            }
+          },
+          {
+            "fieldName": "forecast_h4",
+            "label": "H4 | 2026-11-28",
+            "visible": false,
+            "format": {
+              "places": 2,
+              "digitSeparator": true
+            }
+          },
+          {
+            "fieldName": "forecast_h5",
+            "label": "H5 | 2026-11-29",
+            "visible": false,
+            "format": {
+              "places": 2,
+              "digitSeparator": true
+            }
+          },
+          {
+            "fieldName": "forecast_h6",
+            "label": "H6 | 2026-11-30",
+            "visible": false,
+            "format": {
+              "places": 2,
+              "digitSeparator": true
+            }
+          },
+          {
+            "fieldName": "forecast_h7",
+            "label": "H7 | 2026-12-01",
+            "visible": false,
+            "format": {
+              "places": 2,
+              "digitSeparator": true
+            }
+          }
+        ],
+        "description": "<div style='font-family:Arial,sans-serif;font-size:14px;line-height:1.35'><div style='font-size:19px;color:#12364b'><b>{name}</b></div><div style='font-size:25px;color:#12364b;margin-top:4px'><b>{expression/value}</b></div><span style='color:#9c4d16'>{expression/range_flag}</span><div>{expression/when}</div><div style=\"font-size:11px;margin-top:4px\">{expression/record_dates}</div><div style='margin-top:8px'>{expression/plain_method}<br />{expression/support}</div><div style='font-size:12px;line-height:1.25;margin-top:10px'><b>{expression/view_heading}</b> | mg/L as N<table style='border-collapse:collapse;width:100%;height:12px'><tbody><tr><td style='padding:0;background-color:rgb(225,243,248)'>&nbsp;</td><td style='padding:0;background-color:rgb(221,241,247)'>&nbsp;</td><td style='padding:0;background-color:rgb(217,239,245)'>&nbsp;</td><td style='padding:0;background-color:rgb(213,236,244)'>&nbsp;</td><td style='padding:0;background-color:rgb(209,234,243)'>&nbsp;</td><td style='padding:0;background-color:rgb(205,232,241)'>&nbsp;</td><td style='padding:0;background-color:rgb(201,230,240)'>&nbsp;</td><td style='padding:0;background-color:rgb(198,227,238)'>&nbsp;</td><td style='padding:0;background-color:rgb(194,225,237)'>&nbsp;</td><td style='padding:0;background-color:rgb(190,223,236)'>&nbsp;</td><td style='padding:0;background-color:rgb(186,221,234)'>&nbsp;</td><td style='padding:0;background-color:rgb(182,218,233)'>&nbsp;</td><td style='padding:0;background-color:rgb(178,216,232)'>&nbsp;</td><td style='padding:0;background-color:rgb(174,214,230)'>&nbsp;</td><td style='padding:0;background-color:rgb(170,212,229)'>&nbsp;</td><td style='padding:0;background-color:rgb(166,210,227)'>&nbsp;</td><td style='padding:0;background-color:rgb(162,207,226)'>&nbsp;</td><td style='padding:0;background-color:rgb(158,205,225)'>&nbsp;</td><td style='padding:0;background-color:rgb(154,203,223)'>&nbsp;</td><td style='padding:0;background-color:rgb(150,201,222)'>&nbsp;</td><td style='padding:0;background-color:rgb(147,198,221)'>&nbsp;</td><td style='padding:0;background-color:rgb(143,196,219)'>&nbsp;</td><td style='padding:0;background-color:rgb(139,194,218)'>&nbsp;</td><td style='padding:0;background-color:rgb(135,192,217)'>&nbsp;</td><td style='padding:0;background-color:rgb(131,190,215)'>&nbsp;</td><td style='padding:0;background-color:rgb(127,187,214)'>&nbsp;</td><td style='padding:0;background-color:rgb(123,185,212)'>&nbsp;</td><td style='padding:0;background-color:rgb(119,183,211)'>&nbsp;</td><td style='padding:0;background-color:rgb(115,181,210)'>&nbsp;</td><td style='padding:0;background-color:rgb(111,178,208)'>&nbsp;</td><td style='padding:0;background-color:rgb(107,176,207)'>&nbsp;</td><td style='padding:0;background-color:rgb(103,174,206)'>&nbsp;</td><td style='padding:0;background-color:rgb(99,172,204)'>&nbsp;</td><td style='padding:0;background-color:rgb(96,169,203)'>&nbsp;</td><td style='padding:0;background-color:rgb(92,167,202)'>&nbsp;</td><td style='padding:0;background-color:rgb(88,165,200)'>&nbsp;</td><td style='padding:0;background-color:rgb(84,163,199)'>&nbsp;</td><td style='padding:0;background-color:rgb(80,161,197)'>&nbsp;</td><td style='padding:0;background-color:rgb(76,158,196)'>&nbsp;</td><td style='padding:0;background-color:rgb(72,156,195)'>&nbsp;</td><td style='padding:0;background-color:rgb(69,154,193)'>&nbsp;</td><td style='padding:0;background-color:rgb(68,151,191)'>&nbsp;</td><td style='padding:0;background-color:rgb(66,149,188)'>&nbsp;</td><td style='padding:0;background-color:rgb(65,147,186)'>&nbsp;</td><td style='padding:0;background-color:rgb(63,144,184)'>&nbsp;</td><td style='padding:0;background-color:rgb(61,142,182)'>&nbsp;</td><td style='padding:0;background-color:rgb(60,139,179)'>&nbsp;</td><td style='padding:0;background-color:rgb(58,137,177)'>&nbsp;</td><td style='padding:0;background-color:rgb(57,135,175)'>&nbsp;</td><td style='padding:0;background-color:rgb(55,132,173)'>&nbsp;</td><td style='padding:0;background-color:rgb(54,130,170)'>&nbsp;</td><td style='padding:0;background-color:rgb(52,127,168)'>&nbsp;</td><td style='padding:0;background-color:rgb(50,125,166)'>&nbsp;</td><td style='padding:0;background-color:rgb(49,123,164)'>&nbsp;</td><td style='padding:0;background-color:rgb(47,120,161)'>&nbsp;</td><td style='padding:0;background-color:rgb(46,118,159)'>&nbsp;</td><td style='padding:0;background-color:rgb(44,115,157)'>&nbsp;</td><td style='padding:0;background-color:rgb(43,113,155)'>&nbsp;</td><td style='padding:0;background-color:rgb(41,111,152)'>&nbsp;</td><td style='padding:0;background-color:rgb(39,108,150)'>&nbsp;</td><td style='padding:0;background-color:rgb(38,106,148)'>&nbsp;</td><td style='padding:0;background-color:rgb(36,103,146)'>&nbsp;</td><td style='padding:0;background-color:rgb(35,101,143)'>&nbsp;</td><td style='padding:0;background-color:rgb(33,98,141)'>&nbsp;</td><td style='padding:0;background-color:rgb(32,96,139)'>&nbsp;</td><td style='padding:0;background-color:rgb(30,94,137)'>&nbsp;</td><td style='padding:0;background-color:rgb(28,91,134)'>&nbsp;</td><td style='padding:0;background-color:rgb(27,89,132)'>&nbsp;</td><td style='padding:0;background-color:rgb(25,86,130)'>&nbsp;</td><td style='padding:0;background-color:rgb(24,84,128)'>&nbsp;</td><td style='padding:0;background-color:rgb(22,82,125)'>&nbsp;</td><td style='padding:0;background-color:rgb(21,79,123)'>&nbsp;</td><td style='padding:0;background-color:rgb(19,77,121)'>&nbsp;</td><td style='padding:0;background-color:rgb(17,74,119)'>&nbsp;</td><td style='padding:0;background-color:rgb(16,72,116)'>&nbsp;</td><td style='padding:0;background-color:rgb(14,70,114)'>&nbsp;</td><td style='padding:0;background-color:rgb(13,67,112)'>&nbsp;</td><td style='padding:0;background-color:rgb(11,65,110)'>&nbsp;</td><td style='padding:0;background-color:rgb(10,62,107)'>&nbsp;</td><td style='padding:0;background-color:rgb(8,60,105)'>&nbsp;</td></tr></tbody></table><table style='width:100%'><tbody><tr><td style='text-align:left'>0</td><td style='text-align:center'>10</td><td style='text-align:right'>20</td></tr></tbody></table><span>Fixed continuous scale; values outside 0-20 are flagged.</span><br /><span style='color:#859096'>&#9632;</span> Grey: unavailable / no measurement<br /><div style='font-size:11px;line-height:1.25;margin-top:4px'><span style='color:#469bc2;font-size:15px'>&#9679;</span> Station forecast &nbsp; <span style='color:#469bc2;font-size:15px'>&#9632;</span> Measured station<br />Experimental forecast styles: <span style='display:inline-block;width:22px;border-top:3px dashed #469bc2'>&nbsp;</span> blend &nbsp; <span style='display:inline-block;width:22px;border-top:3px dotted #469bc2'>&nbsp;</span> Jefferson &nbsp; <span style='color:#469bc2'>&#9473;&#183;&#9473;</span> Redfield</div></div><table style=\"font-size:11px;width:100%;border-collapse:collapse;margin-top:6px\"><tbody><tr><td style=\"padding:2px;text-align:center\">H1<br />25 Nov</td><td style=\"padding:2px;text-align:center\">H2<br />26 Nov</td><td style=\"padding:2px;text-align:center\">H3<br />27 Nov</td><td style=\"padding:2px;text-align:center\">H4<br />28 Nov</td><td style=\"padding:2px;text-align:center\">H5<br />29 Nov</td><td style=\"padding:2px;text-align:center\">H6<br />30 Nov</td><td style=\"padding:2px;text-align:center\">H7<br />01 Dec</td></tr><tr><td style=\"padding:2px;text-align:center\">{expression/chart_value_1}</td><td style=\"padding:2px;text-align:center\">{expression/chart_value_2}</td><td style=\"padding:2px;text-align:center\">{expression/chart_value_3}</td><td style=\"padding:2px;text-align:center\">{expression/chart_value_4}</td><td style=\"padding:2px;text-align:center\">{expression/chart_value_5}</td><td style=\"padding:2px;text-align:center\">{expression/chart_value_6}</td><td style=\"padding:2px;text-align:center\">{expression/chart_value_7}</td></tr></tbody></table><details style='margin-top:8px'><summary>Dates, source and validation</summary><p>Forecast reference: {forecast_reference_date}<br />Issued UTC: {issued_at}<br />Observed RF reference: {reference} mg/L as N on {model_reference_date}<br />Measurement date: {measured_date}<br />Measurement retrieval UTC: {retrieved_at}<br />Measurement status: {measured_quality}<br />USGS parameter 99133, statistic 00003 daily mean.</p><p>Method: {method}<br />Support IDs: {supporting_stations}<br />Feature ID: {feature_id}<br />Geometry: {geometry_source}<br />Value location: {value_location}<br />Validation: {validation_status}<br />Model SHA-256: {model_sha256}<br />Issuance: {issuance_id}<br />Observation snapshot: {observation_snapshot_id}</p><p>River forecasts are experimental, unvalidated midpoint values or constant transfers. No exact clicked-position estimate, mixing, travel time or velocity is computed. Mixed downstream sections are unavailable. Forecast H1 was already underway at issuance. Opening this app does not refresh data.</p></details></div>",
+        "mediaInfos": [
+          {
+            "type": "linechart",
+            "title": "Seven-day forecast | mg/L as N",
+            "caption": "",
+            "value": {
+              "fields": [
+                "forecast_h1",
+                "forecast_h2",
+                "forecast_h3",
+                "forecast_h4",
+                "forecast_h5",
+                "forecast_h6",
+                "forecast_h7"
+              ],
+              "normalizeField": null
+            }
+          }
+        ],
+        "expressionInfos": [
+          {
+            "name": "view_heading",
+            "title": "view_heading",
+            "expression": "IIf($feature.horizon_days == 0, 'Latest measured nitrate', 'Forecast nitrate')"
+          },
+          {
+            "name": "value",
+            "title": "value",
+            "expression": "IIf(IsEmpty($feature.concentration), 'Unavailable', Text($feature.concentration, '#,##0.00') + ' mg/L as N')"
+          },
+          {
+            "name": "range_flag",
+            "title": "range_flag",
+            "expression": "IIf(IsEmpty($feature.concentration), '', IIf($feature.concentration > 20, 'Above colour scale (>20)', IIf($feature.concentration < 0, 'Below colour scale (<0)', '')))"
+          },
+          {
+            "name": "when",
+            "title": "when",
+            "expression": "IIf($feature.horizon_days == 0, IIf(IsEmpty($feature.measured_date), 'No measurement at this location', 'Daily mean: ' + $feature.measured_date + ' | ' + $feature.measured_quality + '; age at retrieval: ' + Text($feature.measured_age_days, '0') + ' day(s)'), 'Forecast H' + Text($feature.horizon_days, '0') + ' | Target: ' + $feature.target_date)"
+          },
+          {
+            "name": "plain_method",
+            "title": "plain_method",
+            "expression": "When($feature.horizon_days == 0, 'Observation view; no measured river surface', $feature.method_id == 'RF46', 'Station forecast', $feature.method_id == 'M-SJ', 'Experimental river estimate | interpolation at section midpoint', $feature.method_id == 'M-N', 'Experimental river estimate | constant Jefferson transfer', $feature.method_id == 'M-S', 'Experimental river estimate | constant Redfield transfer', 'Unavailable | no supported estimate')"
+          },
+          {
+            "name": "support",
+            "title": "support",
+            "expression": "When($feature.horizon_days == 0, IIf(IsEmpty($feature.measured_date), 'No monitored support at this section', 'Source: USGS daily mean, nitrate + nitrite as N'), $feature.method_id == 'RF46', 'Support: ' + $feature.name, $feature.method_id == 'M-SJ', 'Support: Sac City + Jefferson', $feature.method_id == 'M-N', 'Support: Jefferson', $feature.method_id == 'M-S', 'Support: Redfield', 'No supported concentration method')"
+          },
+          {
+            "name": "method_legend",
+            "title": "method_legend",
+            "expression": "IIf($feature.horizon_days == 0, 'Squares: measured stations. Rivers: context only.', 'Circles: station forecasts. Experimental rivers: \u2013 \u2013 interpolation (midpoints); \u00b7\u00b7\u00b7 Jefferson transfer; \u2013\u00b7\u2013 Redfield transfer.')"
+          },
+          {
+            "name": "chart_value_1",
+            "title": "chart_value_1",
+            "expression": "IIf(IsEmpty($feature.forecast_h1), 'NA', Text($feature.forecast_h1, '#,##0.00'))"
+          },
+          {
+            "name": "chart_value_2",
+            "title": "chart_value_2",
+            "expression": "IIf(IsEmpty($feature.forecast_h2), 'NA', Text($feature.forecast_h2, '#,##0.00'))"
+          },
+          {
+            "name": "chart_value_3",
+            "title": "chart_value_3",
+            "expression": "IIf(IsEmpty($feature.forecast_h3), 'NA', Text($feature.forecast_h3, '#,##0.00'))"
+          },
+          {
+            "name": "chart_value_4",
+            "title": "chart_value_4",
+            "expression": "IIf(IsEmpty($feature.forecast_h4), 'NA', Text($feature.forecast_h4, '#,##0.00'))"
+          },
+          {
+            "name": "chart_value_5",
+            "title": "chart_value_5",
+            "expression": "IIf(IsEmpty($feature.forecast_h5), 'NA', Text($feature.forecast_h5, '#,##0.00'))"
+          },
+          {
+            "name": "chart_value_6",
+            "title": "chart_value_6",
+            "expression": "IIf(IsEmpty($feature.forecast_h6), 'NA', Text($feature.forecast_h6, '#,##0.00'))"
+          },
+          {
+            "name": "chart_value_7",
+            "title": "chart_value_7",
+            "expression": "IIf(IsEmpty($feature.forecast_h7), 'NA', Text($feature.forecast_h7, '#,##0.00'))"
+          },
+          {
+            "name": "record_dates",
+            "title": "Reference and actual issuance",
+            "expression": "'Forecast reference: ' + $feature.forecast_reference_date + ' | Issued UTC: ' + Left($feature.issued_at, 16) + IIf($feature.horizon_days == 1, ' | H1 target already underway at issuance', '')"
+          }
+        ]
+      },
+      "layerDefinition": {
+        "definitionExpression": "display_cohort_id = '79945ed5c15e8384a8501c42c2a8bed80dd8a2d1cd7ab13698643e9ccdd1a2b6'"
+      }
+    }
+  ],
+  "baseMap": {
+    "title": "Light Gray Canvas with place labels",
+    "baseMapLayers": [
+      {
+        "id": "gray_base",
+        "layerType": "ArcGISTiledMapServiceLayer",
+        "url": "https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer"
+      },
+      {
+        "id": "gray_labels",
+        "isReference": true,
+        "layerType": "ArcGISTiledMapServiceLayer",
+        "url": "https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer"
+      }
+    ]
+  },
+  "initialState": {
+    "viewpoint": {
+      "targetGeometry": {
+        "xmin": -95.24033329969454,
+        "xmax": -93.69977779984967,
+        "ymin": 41.47402778015219,
+        "ymax": 42.4147499999893,
+        "spatialReference": {
+          "wkid": 4326
+        }
+      }
+    }
+  }
+}
